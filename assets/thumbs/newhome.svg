@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="95" viewBox="0 0 160 95" role="img" aria-label="NewHome for YouTube illustration">
+  <title>NewHome for YouTube</title>
+  <defs>
+    <linearGradient id="bg-nh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#311f35"/>
+      <stop offset="1" stop-color="#171624"/>
+    </linearGradient>
+    <linearGradient id="card-dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4e316b"/>
+      <stop offset="1" stop-color="#f28574"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="158" height="93" rx="12" fill="url(#bg-nh)" stroke="#68435a" stroke-width="1.5"/>
+  <!-- 3x2 YouTube Home thumbnail grid with one repeat card muted -->
+  <!-- Row 1, Card 1 (active) -->
+  <rect x="14" y="15" width="40" height="27" rx="5" fill="url(#card-dusk)"/>
+  <rect x="14" y="45" width="28" height="3.5" rx="1.7" fill="#d9a8b8"/>
+  <!-- Row 1, Card 2 (muted repeat card) -->
+  <rect x="60" y="15" width="40" height="27" rx="5" fill="#231c2b" stroke="#ff9287" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <path d="M73 22l14 13M87 22L73 35" stroke="#ff9287" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+  <rect x="60" y="45" width="24" height="3.5" rx="1.7" fill="#5e4b61"/>
+  <!-- Row 1, Card 3 (active) -->
+  <rect x="106" y="15" width="40" height="27" rx="5" fill="#2d3356" stroke="#8578a8" stroke-width="1"/>
+  <path d="M123 23l9 5.5-9 5.5z" fill="#ffe6d8"/>
+  <rect x="106" y="45" width="30" height="3.5" rx="1.7" fill="#b7a7c9"/>
+  <!-- Row 2, Card 1 -->
+  <rect x="14" y="56" width="40" height="24" rx="5" fill="#2c2642" stroke="#6f5878" stroke-width="1"/>
+  <rect x="14" y="83" width="26" height="3" rx="1.5" fill="#8b7796"/>
+  <!-- Row 2, Card 2 -->
+  <rect x="60" y="56" width="40" height="24" rx="5" fill="#3a2844" stroke="#8c5a74" stroke-width="1"/>
+  <rect x="60" y="83" width="32" height="3" rx="1.5" fill="#a87c96"/>
+  <!-- Row 2, Card 3 -->
+  <rect x="106" y="56" width="40" height="24" rx="5" fill="#292845" stroke="#6d648a" stroke-width="1"/>
+  <rect x="106" y="83" width="24" height="3" rx="1.5" fill="#8b83a8"/>
+</svg>
