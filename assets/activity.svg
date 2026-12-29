@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="240" viewBox="0 0 780 240" role="img" aria-labelledby="heading detail">
-  <title id="heading">21 contributions across 12 UTC calendar months through 2026-12-29</title>
-  <desc id="detail">Monthly totals from the public GitHub contribution calendar. Dec is in progress. Jan 2026 1, Feb 2026 0, Mar 2026 0, Apr 2026 0, May 2026 0, Jun 2026 0, Jul 2026 0, Aug 2026 1, Sep 2026 0, Oct 2026 0, Nov 2026 0, Dec 2026 19.</desc>
+  <title id="heading">27 contributions across 12 UTC calendar months through 2026-12-29</title>
+  <desc id="detail">Monthly totals from the public GitHub contribution calendar. Dec is in progress. Jan 2026 1, Feb 2026 0, Mar 2026 0, Apr 2026 0, May 2026 0, Jun 2026 0, Jul 2026 0, Aug 2026 1, Sep 2026 0, Oct 2026 0, Nov 2026 0, Dec 2026 25.</desc>
   <defs>
     <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
       <stop stop-color="#68efbb" stop-opacity=".42"/>
@@ -16,17 +16,17 @@
   </g>
   <g font-family="Segoe UI, Arial, sans-serif">
     <text x="24" y="96" font-size="22" font-weight="600" fill="#e9f8f6">Contributions</text>
-    <text x="22" y="156" font-size="56" font-weight="700" fill="#81edc4">21</text>
+    <text x="22" y="156" font-size="56" font-weight="700" fill="#81edc4">27</text>
     <text x="24" y="188" font-size="16" fill="#a9c5ca">Last 12 UTC months</text>
     <text x="24" y="212" font-size="15" fill="#88aeb8">* Dec in progress</text>
     <path d="M274 86H747M274 129H747M274 172H747" stroke="#33505a" fill="none" stroke-dasharray="4 5"/>
-    <path d="M274 167.47 L317 172 L360 172 L403 172 L446 172 L489 172 L532 172 L575 167.47 L618 172 L661 172 L704 172 L747 86 L747 172H274Z" fill="url(#fill)"/>
-    <path d="M274 167.47 L317 172 L360 172 L403 172 L446 172 L489 172 L532 172 L575 167.47 L618 172 L661 172 L704 172 L747 86" stroke="#6ce5b9" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <path d="M274 168.56 L317 172 L360 172 L403 172 L446 172 L489 172 L532 172 L575 168.56 L618 172 L661 172 L704 172 L747 86 L747 172H274Z" fill="url(#fill)"/>
+    <path d="M274 168.56 L317 172 L360 172 L403 172 L446 172 L489 172 L532 172 L575 168.56 L618 172 L661 172 L704 172 L747 86" stroke="#6ce5b9" stroke-width="3" fill="none" stroke-linejoin="round"/>
     <g text-anchor="middle">
       <title>Jan 2026 · 1 contributions</title>
       
-      <circle cx="274" cy="167.47" r="5" fill="#95f8d2" stroke="#0a171e" stroke-width="1.5"/>
-      <text x="274" y="154.47" fill="#ddfff2" font-size="15">1</text>
+      <circle cx="274" cy="168.56" r="5" fill="#95f8d2" stroke="#0a171e" stroke-width="1.5"/>
+      <text x="274" y="155.56" fill="#ddfff2" font-size="15">1</text>
       <text x="274" y="206" font-size="15" fill="#84efc4">Jan</text>
     </g>
     <g text-anchor="middle">
@@ -74,8 +74,8 @@
     <g text-anchor="middle">
       <title>Aug 2026 · 1 contributions</title>
       
-      <circle cx="575" cy="167.47" r="5" fill="#95f8d2" stroke="#0a171e" stroke-width="1.5"/>
-      <text x="575" y="154.47" fill="#ddfff2" font-size="15">1</text>
+      <circle cx="575" cy="168.56" r="5" fill="#95f8d2" stroke="#0a171e" stroke-width="1.5"/>
+      <text x="575" y="155.56" fill="#ddfff2" font-size="15">1</text>
       <text x="575" y="206" font-size="15" fill="#84efc4">Aug</text>
     </g>
     <g text-anchor="middle">
@@ -100,10 +100,10 @@
       <text x="704" y="206" font-size="15" fill="#95b2ba">Nov</text>
     </g>
     <g text-anchor="middle">
-      <title>Dec 2026 · 19 contributions (in progress)</title>
+      <title>Dec 2026 · 25 contributions (in progress)</title>
       <circle cx="747" cy="86" r="11" fill="#6ce5b9" opacity=".16"/>
       <circle cx="747" cy="86" r="5" fill="#95f8d2" stroke="#0a171e" stroke-width="1.5"/>
-      <text x="747" y="73" fill="#ddfff2" font-size="15">19</text>
+      <text x="747" y="73" fill="#ddfff2" font-size="15">25</text>
       <text x="747" y="206" font-size="15" fill="#84efc4">Dec*</text>
     </g>
   </g>
