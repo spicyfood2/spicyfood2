@@ -1,0 +1,41 @@
+name: Refresh contribution chart
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'spicyfood2/spicyfood2' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Draw the calendar from GitHub's public totals
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node activity.mjs
+      - name: Publish the chart only when it changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- assets/activity.svg
+          if git diff --cached --quiet; then
+            echo "Chart already current"
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh contribution chart" -- assets/activity.svg
+          git push origin HEAD:refs/heads/main
+
