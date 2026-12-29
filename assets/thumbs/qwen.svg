@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="95" viewBox="0 0 160 95" role="img" aria-label="Qwen Terminal Chat illustration">
+  <title>Qwen Terminal Chat</title>
+  <defs>
+    <linearGradient id="bg-qwen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d222d"/>
+      <stop offset="1" stop-color="#09151d"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="158" height="93" rx="12" fill="url(#bg-qwen)" stroke="#2c6778" stroke-width="1.5"/>
+  <!-- Terminal title bar -->
+  <path d="M1 22H159" stroke="#1f4957" stroke-width="1.2"/>
+  <circle cx="15" cy="12" r="3" fill="#ff9389"/>
+  <circle cx="25" cy="12" r="3" fill="#f3c876"/>
+  <circle cx="35" cy="12" r="3" fill="#68efbb"/>
+  <rect x="116" y="9" width="30" height="6" rx="3" fill="#173a47"/>
+  <!-- Two speech lines -->
+  <rect x="16" y="32" width="84" height="12" rx="4" fill="#143745" stroke="#53d2ec" stroke-opacity=".55" stroke-width="1"/>
+  <path d="M24 38h52" stroke="#9eeeff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="44" y="50" width="100" height="12" rx="4" fill="#112b38" stroke="#368da6" stroke-opacity=".6" stroke-width="1"/>
+  <path d="M52 56h68" stroke="#75c7de" stroke-width="2" stroke-linecap="round"/>
+  <!-- Prompt line -->
+  <path d="M17 74l5 4-5 4" fill="none" stroke="#53d2ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 78h46" stroke="#c8f4ff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="78" y="73" width="7" height="10" rx="1.5" fill="#53d2ec"/>
+</svg>

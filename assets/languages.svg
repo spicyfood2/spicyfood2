@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="192" viewBox="0 0 780 192" role="img" aria-labelledby="lang-title lang-desc">
+  <title id="lang-title">Language byte share across 4 public projects as of 2026-12-29 UTC</title>
+  <desc id="lang-desc">Share of code by bytes in public repositories owned by spicyfood2 (clockwise from top): TypeScript 80.8%, Python 10.5%, Kotlin 3.3%, JavaScript 3.1%, Other 2.3%.</desc>
+  <rect width="778" height="190" x="1" y="1" rx="16" fill="#0a171e" stroke="#345d64" stroke-width="2"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="218" y="38" font-size="20" font-weight="600" fill="#e9f8f6">Languages</text>
+    <text x="754" y="37" text-anchor="end" font-family="Consolas, monospace" font-size="15" fill="#8eaeb8">2026-12-29 UTC</text>
+    <circle cx="114" cy="96" r="56" fill="none" stroke="#152b34" stroke-width="22"/>
+    <circle cx="114" cy="96" r="56" fill="none" stroke="#68efbb" stroke-width="22" stroke-dasharray="281.95 351.86" stroke-dashoffset="0" transform="rotate(-90 114 96)">
+      <title>TypeScript: 80.8%</title>
+    </circle>
+    <circle cx="114" cy="96" r="56" fill="none" stroke="#76b8ff" stroke-width="22" stroke-dasharray="34.59 351.86" stroke-dashoffset="-284.45" transform="rotate(-90 114 96)">
+      <title>Python: 10.5%</title>
+    </circle>
+    <circle cx="114" cy="96" r="56" fill="none" stroke="#f3b863" stroke-width="22" stroke-dasharray="9.01 351.86" stroke-dashoffset="-321.54" transform="rotate(-90 114 96)">
+      <title>Kotlin: 3.3%</title>
+    </circle>
+    <circle cx="114" cy="96" r="56" fill="none" stroke="#b09cf9" stroke-width="22" stroke-dasharray="8.26 351.86" stroke-dashoffset="-333.05" transform="rotate(-90 114 96)">
+      <title>JavaScript: 3.1%</title>
+    </circle>
+    <circle cx="114" cy="96" r="56" fill="none" stroke="#8ba7b2" stroke-width="22" stroke-dasharray="5.54 351.86" stroke-dashoffset="-343.81" transform="rotate(-90 114 96)">
+      <title>Other: 2.3%</title>
+    </circle>
+    <text x="114" y="94" text-anchor="middle" font-size="22" font-weight="700" fill="#e9f8f6">4</text>
+    <text x="114" y="114" text-anchor="middle" font-size="14" fill="#9cbac3">public repos</text>
+    <g transform="translate(218 62)">
+      <rect x="0" y="0" width="14" height="14" rx="3.5" fill="#68efbb"/>
+      <text x="22" y="13" font-size="17" font-weight="600" fill="#e9f8f6">TypeScript</text>
+      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#a9c5ca">80.8%</text>
+    </g>
+    <g transform="translate(218 96)">
+      <rect x="0" y="0" width="14" height="14" rx="3.5" fill="#76b8ff"/>
+      <text x="22" y="13" font-size="17" font-weight="600" fill="#e9f8f6">Python</text>
+      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#a9c5ca">10.5%</text>
+    </g>
+    <g transform="translate(218 130)">
+      <rect x="0" y="0" width="14" height="14" rx="3.5" fill="#f3b863"/>
+      <text x="22" y="13" font-size="17" font-weight="600" fill="#e9f8f6">Kotlin</text>
+      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#a9c5ca">3.3%</text>
+    </g>
+    <g transform="translate(494 62)">
+      <rect x="0" y="0" width="14" height="14" rx="3.5" fill="#b09cf9"/>
+      <text x="22" y="13" font-size="17" font-weight="600" fill="#e9f8f6">JavaScript</text>
+      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#a9c5ca">3.1%</text>
+    </g>
+    <g transform="translate(494 96)">
+      <rect x="0" y="0" width="14" height="14" rx="3.5" fill="#8ba7b2"/>
+      <text x="22" y="13" font-size="17" font-weight="600" fill="#e9f8f6">Other</text>
+      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#a9c5ca">2.3%</text>
+    </g>
+    <text x="218" y="174" font-size="15" fill="#8eaeb8">Share of code by bytes in my public projects.</text>
+  </g>
+</svg>

@@ -1,41 +1,77 @@
-name: Refresh contribution chart
+name: Refresh profile charts
 
 on:
   schedule:
     - cron: '17 6 * * 1'
   workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: profile-activity
   cancel-in-progress: false
 
 jobs:
-  update:
-    if: github.repository == 'spicyfood2/spicyfood2' && github.ref == 'refs/heads/main'
+  test:
+    name: Unit test chart generators
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-node@v7.2.0
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Draw the calendar from GitHub's public totals
+
+      - name: Run offline chart unit tests
+        run: node --test activity.test.mjs
+
+  update:
+    name: Refresh contribution and language charts
+    needs: test
+    if: >-
+      github.repository == 'spicyfood2/spicyfood2' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Generate charts from GitHub's public APIs
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node activity.mjs
-      - name: Publish the chart only when it changes
+
+      - name: Publish chart assets only when changed
         shell: bash
         run: |
           set -euo pipefail
-          git add -- assets/activity.svg
+          git add -- assets/activity.svg assets/languages.svg
           if git diff --cached --quiet; then
-            echo "Chart already current"
+            echo "Charts already current"
             exit 0
           fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh contribution chart" -- assets/activity.svg
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh profile charts" -- assets/activity.svg assets/languages.svg
           git push origin HEAD:refs/heads/main
-

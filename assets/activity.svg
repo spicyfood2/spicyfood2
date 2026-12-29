@@ -1,109 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="238" viewBox="0 0 900 238" role="img" aria-labelledby="heading detail">
-  <title id="heading">9 contributions across 12 calendar months through 2026-12-29</title>
-  <desc id="detail">Monthly totals from the public GitHub contribution calendar. The final month is in progress. Jan 2026 1, Feb 2026 0, Mar 2026 0, Apr 2026 0, May 2026 0, Jun 2026 0, Jul 2026 0, Aug 2026 1, Sep 2026 0, Oct 2026 0, Nov 2026 0, Dec 2026 7.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="240" viewBox="0 0 780 240" role="img" aria-labelledby="heading detail">
+  <title id="heading">21 contributions across 12 UTC calendar months through 2026-12-29</title>
+  <desc id="detail">Monthly totals from the public GitHub contribution calendar. Dec is in progress. Jan 2026 1, Feb 2026 0, Mar 2026 0, Apr 2026 0, May 2026 0, Jun 2026 0, Jul 2026 0, Aug 2026 1, Sep 2026 0, Oct 2026 0, Nov 2026 0, Dec 2026 19.</desc>
   <defs>
     <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
       <stop stop-color="#68efbb" stop-opacity=".42"/>
       <stop offset="1" stop-color="#68efbb" stop-opacity=".025"/>
     </linearGradient>
   </defs>
-  <rect width="898" height="236" x="1" y="1" rx="16" fill="#0a171e" stroke="#27474c" stroke-width="2"/>
-  <path d="M1 49H899M275 70V212" stroke="#223d44" stroke-width="1.5"/>
+  <rect width="778" height="238" x="1" y="1" rx="16" fill="#0a171e" stroke="#345d64" stroke-width="2"/>
+  <path d="M1 49H779M238 68V216" stroke="#223d44" stroke-width="1.5"/>
   <circle cx="24" cy="25" r="5" fill="#ff9389"/><circle cx="42" cy="25" r="5" fill="#f3c876"/><circle cx="60" cy="25" r="5" fill="#6ce6b0"/>
-  <g font-family="Consolas, monospace" font-size="17">
-    <text x="88" y="31" fill="#86e6c4">spicyfood2 <tspan fill="#99b6be">~/github</tspan> $ <tspan fill="#dcecee">node activity.mjs</tspan></text>
-    <text x="873" y="31" text-anchor="end" fill="#a9c5ca">2026-12-29</text>
+  <g font-family="Consolas, monospace" font-size="16">
+    <text x="86" y="31" fill="#86e6c4">spicyfood2 <tspan fill="#99b6be">~/github</tspan> $ <tspan fill="#dcecee">node activity.mjs</tspan></text>
+    <text x="754" y="31" text-anchor="end" fill="#a9c5ca">2026-12-29 UTC</text>
   </g>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="28" y="99" font-size="22" font-weight="600" fill="#e9f8f6">Contributions</text>
-    <text x="26" y="163" font-size="62" font-weight="700" fill="#81edc4">9</text>
-    <text x="29" y="201" font-size="18" fill="#a9c5ca">Last 12 months</text>
-    <path d="M318 88H857M318 131.5H857M318 175H857" stroke="#33505a" fill="none" stroke-dasharray="4 5"/>
-    <path d="M318 162.57 L367 175 L416 175 L465 175 L514 175 L563 175 L612 175 L661 162.57 L710 175 L759 175 L808 175 L857 88 L857 175H318Z" fill="url(#fill)"/>
-    <path d="M318 162.57 L367 175 L416 175 L465 175 L514 175 L563 175 L612 175 L661 162.57 L710 175 L759 175 L808 175 L857 88" stroke="#6ce5b9" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <text x="24" y="96" font-size="22" font-weight="600" fill="#e9f8f6">Contributions</text>
+    <text x="22" y="156" font-size="56" font-weight="700" fill="#81edc4">21</text>
+    <text x="24" y="188" font-size="16" fill="#a9c5ca">Last 12 UTC months</text>
+    <text x="24" y="212" font-size="15" fill="#88aeb8">* Dec in progress</text>
+    <path d="M274 86H747M274 129H747M274 172H747" stroke="#33505a" fill="none" stroke-dasharray="4 5"/>
+    <path d="M274 167.47 L317 172 L360 172 L403 172 L446 172 L489 172 L532 172 L575 167.47 L618 172 L661 172 L704 172 L747 86 L747 172H274Z" fill="url(#fill)"/>
+    <path d="M274 167.47 L317 172 L360 172 L403 172 L446 172 L489 172 L532 172 L575 167.47 L618 172 L661 172 L704 172 L747 86" stroke="#6ce5b9" stroke-width="3" fill="none" stroke-linejoin="round"/>
     <g text-anchor="middle">
-      <title>Jan 2026 · 1</title>
+      <title>Jan 2026 · 1 contributions</title>
       
-      <circle cx="318" cy="162.57" r="5" fill="#95f8d2" stroke="#0a171e" stroke-width="1.5"/>
-      <text x="318" y="149.57" fill="#ddfff2" font-size="16">1</text>
-      <text x="318" y="206" font-size="16" fill="#84efc4">Jan</text>
+      <circle cx="274" cy="167.47" r="5" fill="#95f8d2" stroke="#0a171e" stroke-width="1.5"/>
+      <text x="274" y="154.47" fill="#ddfff2" font-size="15">1</text>
+      <text x="274" y="206" font-size="15" fill="#84efc4">Jan</text>
     </g>
     <g text-anchor="middle">
-      <title>Feb 2026 · 0</title>
+      <title>Feb 2026 · 0 contributions</title>
       
-      <circle cx="367" cy="175" r="3.5" fill="#446b6f" stroke="#0a171e" stroke-width="1.5"/>
+      <circle cx="317" cy="172" r="3.8" fill="#56838a" stroke="#0a171e" stroke-width="1.5"/>
       
-      <text x="367" y="206" font-size="16" fill="#95b2ba">Feb</text>
+      <text x="317" y="206" font-size="15" fill="#95b2ba">Feb</text>
     </g>
     <g text-anchor="middle">
-      <title>Mar 2026 · 0</title>
+      <title>Mar 2026 · 0 contributions</title>
       
-      <circle cx="416" cy="175" r="3.5" fill="#446b6f" stroke="#0a171e" stroke-width="1.5"/>
+      <circle cx="360" cy="172" r="3.8" fill="#56838a" stroke="#0a171e" stroke-width="1.5"/>
       
-      <text x="416" y="206" font-size="16" fill="#95b2ba">Mar</text>
+      <text x="360" y="206" font-size="15" fill="#95b2ba">Mar</text>
     </g>
     <g text-anchor="middle">
-      <title>Apr 2026 · 0</title>
+      <title>Apr 2026 · 0 contributions</title>
       
-      <circle cx="465" cy="175" r="3.5" fill="#446b6f" stroke="#0a171e" stroke-width="1.5"/>
+      <circle cx="403" cy="172" r="3.8" fill="#56838a" stroke="#0a171e" stroke-width="1.5"/>
       
-      <text x="465" y="206" font-size="16" fill="#95b2ba">Apr</text>
+      <text x="403" y="206" font-size="15" fill="#95b2ba">Apr</text>
     </g>
     <g text-anchor="middle">
-      <title>May 2026 · 0</title>
+      <title>May 2026 · 0 contributions</title>
       
-      <circle cx="514" cy="175" r="3.5" fill="#446b6f" stroke="#0a171e" stroke-width="1.5"/>
+      <circle cx="446" cy="172" r="3.8" fill="#56838a" stroke="#0a171e" stroke-width="1.5"/>
       
-      <text x="514" y="206" font-size="16" fill="#95b2ba">May</text>
+      <text x="446" y="206" font-size="15" fill="#95b2ba">May</text>
     </g>
     <g text-anchor="middle">
-      <title>Jun 2026 · 0</title>
+      <title>Jun 2026 · 0 contributions</title>
       
-      <circle cx="563" cy="175" r="3.5" fill="#446b6f" stroke="#0a171e" stroke-width="1.5"/>
+      <circle cx="489" cy="172" r="3.8" fill="#56838a" stroke="#0a171e" stroke-width="1.5"/>
       
-      <text x="563" y="206" font-size="16" fill="#95b2ba">Jun</text>
+      <text x="489" y="206" font-size="15" fill="#95b2ba">Jun</text>
     </g>
     <g text-anchor="middle">
-      <title>Jul 2026 · 0</title>
+      <title>Jul 2026 · 0 contributions</title>
       
-      <circle cx="612" cy="175" r="3.5" fill="#446b6f" stroke="#0a171e" stroke-width="1.5"/>
+      <circle cx="532" cy="172" r="3.8" fill="#56838a" stroke="#0a171e" stroke-width="1.5"/>
       
-      <text x="612" y="206" font-size="16" fill="#95b2ba">Jul</text>
+      <text x="532" y="206" font-size="15" fill="#95b2ba">Jul</text>
     </g>
     <g text-anchor="middle">
-      <title>Aug 2026 · 1</title>
+      <title>Aug 2026 · 1 contributions</title>
       
-      <circle cx="661" cy="162.57" r="5" fill="#95f8d2" stroke="#0a171e" stroke-width="1.5"/>
-      <text x="661" y="149.57" fill="#ddfff2" font-size="16">1</text>
-      <text x="661" y="206" font-size="16" fill="#84efc4">Aug</text>
+      <circle cx="575" cy="167.47" r="5" fill="#95f8d2" stroke="#0a171e" stroke-width="1.5"/>
+      <text x="575" y="154.47" fill="#ddfff2" font-size="15">1</text>
+      <text x="575" y="206" font-size="15" fill="#84efc4">Aug</text>
     </g>
     <g text-anchor="middle">
-      <title>Sep 2026 · 0</title>
+      <title>Sep 2026 · 0 contributions</title>
       
-      <circle cx="710" cy="175" r="3.5" fill="#446b6f" stroke="#0a171e" stroke-width="1.5"/>
+      <circle cx="618" cy="172" r="3.8" fill="#56838a" stroke="#0a171e" stroke-width="1.5"/>
       
-      <text x="710" y="206" font-size="16" fill="#95b2ba">Sep</text>
+      <text x="618" y="206" font-size="15" fill="#95b2ba">Sep</text>
     </g>
     <g text-anchor="middle">
-      <title>Oct 2026 · 0</title>
+      <title>Oct 2026 · 0 contributions</title>
       
-      <circle cx="759" cy="175" r="3.5" fill="#446b6f" stroke="#0a171e" stroke-width="1.5"/>
+      <circle cx="661" cy="172" r="3.8" fill="#56838a" stroke="#0a171e" stroke-width="1.5"/>
       
-      <text x="759" y="206" font-size="16" fill="#95b2ba">Oct</text>
+      <text x="661" y="206" font-size="15" fill="#95b2ba">Oct</text>
     </g>
     <g text-anchor="middle">
-      <title>Nov 2026 · 0</title>
+      <title>Nov 2026 · 0 contributions</title>
       
-      <circle cx="808" cy="175" r="3.5" fill="#446b6f" stroke="#0a171e" stroke-width="1.5"/>
+      <circle cx="704" cy="172" r="3.8" fill="#56838a" stroke="#0a171e" stroke-width="1.5"/>
       
-      <text x="808" y="206" font-size="16" fill="#95b2ba">Nov</text>
+      <text x="704" y="206" font-size="15" fill="#95b2ba">Nov</text>
     </g>
     <g text-anchor="middle">
-      <title>Dec 2026 · 7</title>
-      <circle cx="857" cy="88" r="11" fill="#6ce5b9" opacity=".16"/>
-      <circle cx="857" cy="88" r="5" fill="#95f8d2" stroke="#0a171e" stroke-width="1.5"/>
-      <text x="857" y="75" fill="#ddfff2" font-size="16">7</text>
-      <text x="857" y="206" font-size="16" fill="#84efc4">Dec</text>
+      <title>Dec 2026 · 19 contributions (in progress)</title>
+      <circle cx="747" cy="86" r="11" fill="#6ce5b9" opacity=".16"/>
+      <circle cx="747" cy="86" r="5" fill="#95f8d2" stroke="#0a171e" stroke-width="1.5"/>
+      <text x="747" y="73" fill="#ddfff2" font-size="15">19</text>
+      <text x="747" y="206" font-size="15" fill="#84efc4">Dec*</text>
     </g>
   </g>
 </svg>
