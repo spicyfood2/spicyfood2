@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="272" viewBox="0 0 780 272" role="img" aria-labelledby="cv-title cv-desc">
+  <title id="cv-title">spicyfood2 Experience and Education Track Record</title>
+  <desc id="cv-desc">Internships at GetKosh (Data Analyst Intern, Aug-Oct 2026) and Spatialty.ai (AI/ML Intern, Jan-Mar 2025), and B.Sc. studies at Frankfurt School of Finance and Management (2024-2028) and TERI SAS (2023-2024).</desc>
+
+  <!-- Outer instrument frame -->
+  <rect x="1" y="1" width="778" height="270" rx="14" fill="#0d0e11" stroke="#2a2f3b" stroke-width="2"/>
+  <line x1="1" y1="44" x2="779" y2="44" stroke="#232732" stroke-width="1.5"/>
+
+  <!-- Header bar -->
+  <g font-family="Consolas, Menlo, monospace" font-size="14">
+    <circle cx="24" cy="23" r="4.5" fill="#e8453c"/>
+    <text x="38" y="28" fill="#f4f1ea" font-weight="700">SPICYFOOD2 <tspan fill="#e8453c">//</tspan> <tspan fill="#8c92a0">TRACK RECORD</tspan></text>
+    <text x="756" y="28" text-anchor="end" fill="#8c92a0">FRANKFURT AM MAIN · DE</text>
+  </g>
+
+  <!-- Row 1: Internships -->
+  <g>
+    <!-- GetKosh -->
+    <rect x="22" y="58" width="360" height="92" rx="8" fill="#13161e" stroke="#2b3140" stroke-width="1.2"/>
+    <rect x="22" y="58" width="4" height="92" rx="2" fill="#e8453c"/>
+    <text x="38" y="78" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#e8453c">AUG – OCT 2026 · INTERNSHIP</text>
+    <text x="38" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f4f1ea">GetKosh · Data Analyst Intern</text>
+    <text x="38" y="121" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#b4bac8">SQL, Pandas &amp; Excel lending cohort analytics</text>
+    <text x="38" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8c92a0">Table reconciliation &amp; Matplotlib KPI reporting</text>
+
+    <!-- Spatialty.ai -->
+    <rect x="398" y="58" width="360" height="92" rx="8" fill="#13161e" stroke="#2b3140" stroke-width="1.2"/>
+    <rect x="398" y="58" width="4" height="92" rx="2" fill="#e8453c"/>
+    <text x="414" y="78" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#e8453c">JAN – MAR 2025 · INTERNSHIP</text>
+    <text x="414" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f4f1ea">Spatialty.ai · AI/ML Intern</text>
+    <text x="414" y="121" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#b4bac8">TensorFlow geospatial building detection</text>
+    <text x="414" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8c92a0">Reproducible YAML pipelines · Pandas / NumPy</text>
+  </g>
+
+  <!-- Row 2: Education -->
+  <g>
+    <!-- Frankfurt School -->
+    <rect x="22" y="164" width="434" height="90" rx="8" fill="#13161e" stroke="#2b3140" stroke-width="1.2"/>
+    <rect x="22" y="164" width="4" height="90" rx="2" fill="#f5a623"/>
+    <text x="38" y="184" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#f5a623">2024 – 2028 · B.SC. (YEAR 3)</text>
+    <text x="38" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f4f1ea">Frankfurt School of Finance &amp; Management</text>
+    <text x="38" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#b4bac8">Computational Business Analytics</text>
+    <text x="38" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8c92a0">ML · Statistical Modeling · Database Systems (SQL)</text>
+
+    <!-- TERI SAS -->
+    <rect x="472" y="164" width="286" height="90" rx="8" fill="#13161e" stroke="#2b3140" stroke-width="1.2"/>
+    <rect x="472" y="164" width="4" height="90" rx="2" fill="#f5a623"/>
+    <text x="488" y="184" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#f5a623">2023 – 2024 · YEAR 1</text>
+    <text x="488" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f4f1ea">TERI SAS · New Delhi</text>
+    <text x="488" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#b4bac8">B.Sc. in Data Science</text>
+    <text x="488" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8c92a0">Transferred to Frankfurt School</text>
+  </g>
+</svg>
