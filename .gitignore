@@ -1,0 +1,13 @@
+# Dependencies & local env
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Local preview artifacts & OS/editor noise
+preview-*.html
+preview-*.png
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
