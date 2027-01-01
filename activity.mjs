@@ -1,4 +1,4 @@
-// Build the public profile charts (monthly contributions + public repo language donut).
+// Build the public profile language donut chart from GitHub's public REST API.
 // Run from the profile repo with GitHub Actions' built-in GITHUB_TOKEN.
 import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -6,7 +6,6 @@ import { pathToFileURL } from 'node:url';
 export const OWNER = 'spicyfood2';
 export const EXCLUDED_REPOS = new Set(['spicyfood2']);
 
-const DAY = 86400000;
 const MAX_PAGES = 20;
 const iso = (date) => date.toISOString().slice(0, 10);
 
@@ -17,53 +16,6 @@ export function escapeXml(value) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
-}
-
-export function monthsFor(now) {
-  return Array.from({ length: 12 }, (_, i) => {
-    const first = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 11 + i, 1));
-    return {
-      key: iso(first).slice(0, 7),
-      name: first.toLocaleString('en-US', { timeZone: 'UTC', month: 'short' }),
-      n: 0,
-    };
-  });
-}
-
-export function aggregate(days, now) {
-  if (!Array.isArray(days)) throw new Error('Unexpected calendar data');
-  const months = monthsFor(now);
-  const from = months[0].key + '-01';
-  const today = iso(now);
-  const seen = new Set();
-
-  for (const entry of days) {
-    if (!entry || typeof entry !== 'object') throw new Error('Unexpected calendar data');
-    const { date, contributionCount: n } = entry;
-    if (
-      typeof date !== 'string' ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-      Number.isNaN(Date.parse(date)) ||
-      iso(new Date(date)) !== date ||
-      !Number.isSafeInteger(n) ||
-      n < 0 ||
-      n > 1000000 ||
-      seen.has(date)
-    ) {
-      throw new Error('Unexpected calendar data');
-    }
-    if (date < from || date > today) continue;
-    seen.add(date);
-    const bucket = months.find((m) => m.key === date.slice(0, 7));
-    if (!bucket) throw new Error('Unexpected calendar month bucket');
-    bucket.n += n;
-  }
-
-  const required = Math.floor((Date.parse(today) - Date.parse(from)) / DAY) + 1;
-  if (seen.size !== required) {
-    throw new Error('Incomplete calendar. Keeping the previous graph.');
-  }
-  return months;
 }
 
 export function filterQualifyingRepos(repos, owner = OWNER, excluded = EXCLUDED_REPOS) {
@@ -152,36 +104,6 @@ export function parseNextLink(linkHeader) {
   return null;
 }
 
-export async function fetchCalendar(now, { token = process.env.GITHUB_TOKEN, fetchImpl = fetch } = {}) {
-  if (!token) throw new Error('Use the GitHub Actions workflow to refresh the graph.');
-  const query = `query Calendar($from:DateTime!, $to:DateTime!) {
-    user(login:"${OWNER}") {
-      contributionsCollection(from:$from, to:$to) {
-        contributionCalendar { weeks { contributionDays { date contributionCount } } }
-      }
-    }
-  }`;
-  const variables = { from: monthsFor(now)[0].key + '-01T00:00:00Z', to: now.toISOString() };
-  const res = await fetchImpl('https://api.github.com/graphql', {
-    method: 'POST',
-    redirect: 'error',
-    signal: AbortSignal.timeout(30000),
-    headers: {
-      Authorization: 'Bearer ' + token,
-      'Content-Type': 'application/json',
-      'User-Agent': 'spicyfood2-profile',
-    },
-    body: JSON.stringify({ query, variables }),
-  });
-  if (!res.ok) throw new Error('GitHub calendar request failed: ' + res.status);
-  const result = await res.json();
-  const weeks = result.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
-  if (result.errors?.length || !Array.isArray(weeks)) {
-    throw new Error('GitHub calendar unavailable');
-  }
-  return weeks.flatMap((w) => w.contributionDays);
-}
-
 export async function fetchPublicLanguageData({
   owner = OWNER,
   token = process.env.GITHUB_TOKEN,
@@ -233,62 +155,6 @@ export async function fetchPublicLanguageData({
     repoCount: qualifying.length,
     ...aggregateLanguages(languageMaps),
   };
-}
-
-export function graph(months, now) {
-  const sum = months.reduce((total, m) => total + m.n, 0);
-  const max = Math.max(1, ...months.map((m) => m.n));
-  const top = 86;
-  const base = 172;
-  const points = months.map(({ n }, i) => [274 + i * 43, +(base - ((base - top) * n) / max).toFixed(2)]);
-  const line = 'M' + points.map((p) => p.join(' ')).join(' L');
-  const describe = months.map((m) => `${m.name} ${m.key.slice(0, 4)} ${m.n}`).join(', ');
-  const currentMonthName = months[11].name;
-  const dateText = iso(now);
-
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="780" height="240" viewBox="0 0 780 240" role="img" aria-labelledby="heading detail">
-  <title id="heading">${escapeXml(sum)} contributions across 12 UTC calendar months through ${escapeXml(dateText)}</title>
-  <desc id="detail">Monthly totals from the public GitHub contribution calendar. ${escapeXml(currentMonthName)} is in progress. ${escapeXml(describe)}.</desc>
-  <defs>
-    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#f5a623" stop-opacity=".38"/>
-      <stop offset="1" stop-color="#f5a623" stop-opacity=".02"/>
-    </linearGradient>
-  </defs>
-  <rect width="778" height="238" x="1" y="1" rx="14" fill="#0d0e11" stroke="#2a2f3b" stroke-width="2"/>
-  <path d="M1 49H779M238 68V216" stroke="#232732" stroke-width="1.5"/>
-  <circle cx="24" cy="25" r="5" fill="#e8453c"/><circle cx="42" cy="25" r="5" fill="#f5a623"/><circle cx="60" cy="25" r="5" fill="#596070"/>
-  <g font-family="Consolas, monospace" font-size="16">
-    <text x="86" y="31" fill="#f5a623">spicyfood2 <tspan fill="#8c92a0">~/github</tspan> $ <tspan fill="#f4f1ea">node activity.mjs</tspan></text>
-    <text x="754" y="31" text-anchor="end" fill="#8c92a0">${escapeXml(dateText)} UTC</text>
-  </g>
-  <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="24" y="96" font-size="22" font-weight="600" fill="#f4f1ea">Contributions</text>
-    <text x="22" y="156" font-size="${sum >= 100000 ? 38 : 56}" font-weight="700" fill="#f5a623">${escapeXml(sum.toLocaleString('en-US'))}</text>
-    <text x="24" y="188" font-size="16" fill="#b4bac8">Last 12 UTC months</text>
-    <text x="24" y="212" font-size="15" fill="#8c92a0">* ${escapeXml(currentMonthName)} in progress</text>
-    <path d="M274 86H747M274 129H747M274 172H747" stroke="#2b3140" fill="none" stroke-dasharray="4 5"/>
-    <path d="${line} L747 172H274Z" fill="url(#fill)"/>
-    <path d="${line}" stroke="#f5a623" stroke-width="3" fill="none" stroke-linejoin="round"/>
-    ${points
-      .map(([x, y], i) => {
-        const m = months[i];
-        const ink = m.n ? '#f5a623' : '#8c92a0';
-        const label = i === 11 ? `${m.name}*` : m.name;
-        return `<g text-anchor="middle">
-      <title>${escapeXml(m.name)} ${escapeXml(m.key.slice(0, 4))} · ${m.n} contributions${i === 11 ? ' (in progress)' : ''}</title>
-      ${i === 11 ? `<circle cx="${x}" cy="${y}" r="11" fill="#e8453c" opacity=".24"/>` : ''}
-      <circle cx="${x}" cy="${y}" r="${m.n ? 5 : 3.8}" fill="${i === 11 && m.n ? '#e8453c' : m.n ? '#f5a623' : '#4d5465'}" stroke="#0d0e11" stroke-width="1.5"/>
-      ${m.n ? `<text x="${x}" y="${y - 13}" fill="#f4f1ea" font-size="${m.n >= 1000 ? 13 : 15}">${m.n}</text>` : ''}
-      <text x="${x}" y="206" font-size="15" fill="${ink}">${escapeXml(label)}</text>
-    </g>`;
-      })
-      .join('\n    ')}
-  </g>
-</svg>\n`;
-
-  validateSvg(svg);
-  return svg;
 }
 
 const LANG_PALETTE = ['#e8453c', '#f5a623', '#f4f1ea', '#7b8cde', '#6c7486'];
