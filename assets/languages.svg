@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="192" viewBox="0 0 780 192" role="img" aria-labelledby="lang-title lang-desc">
-  <title id="lang-title">Language byte share across 4 public projects as of 2026-12-29 UTC</title>
-  <desc id="lang-desc">Share of code by bytes in public repositories owned by spicyfood2 (clockwise from top): TypeScript 79.6%, Python 12.0%, Kotlin 3.2%, JavaScript 3.0%, Other 2.2%.</desc>
+  <title id="lang-title">Language byte share across 4 public projects as of 2027-01-01 UTC</title>
+  <desc id="lang-desc">Share of code by bytes in public repositories owned by spicyfood2 (clockwise from top): TypeScript 78.9%, Python 11.7%, Kotlin 4.2%, JavaScript 3.0%, Other 2.2%.</desc>
   <rect width="778" height="190" x="1" y="1" rx="14" fill="#0d0e11" stroke="#2a2f3b" stroke-width="2"/>
   <g font-family="Segoe UI, Arial, sans-serif">
     <text x="218" y="38" font-size="20" font-weight="600" fill="#f4f1ea">Languages</text>
-    <text x="754" y="37" text-anchor="end" font-family="Consolas, monospace" font-size="15" fill="#8c92a0">2026-12-29 UTC</text>
+    <text x="754" y="37" text-anchor="end" font-family="Consolas, monospace" font-size="15" fill="#8c92a0">2027-01-01 UTC</text>
     <circle cx="114" cy="96" r="56" fill="none" stroke="#1b1f29" stroke-width="22"/>
-    <circle cx="114" cy="96" r="56" fill="none" stroke="#e8453c" stroke-width="22" stroke-dasharray="277.58 351.86" stroke-dashoffset="0" transform="rotate(-90 114 96)">
-      <title>TypeScript: 79.6%</title>
+    <circle cx="114" cy="96" r="56" fill="none" stroke="#e8453c" stroke-width="22" stroke-dasharray="275.11 351.86" stroke-dashoffset="0" transform="rotate(-90 114 96)">
+      <title>TypeScript: 78.9%</title>
     </circle>
-    <circle cx="114" cy="96" r="56" fill="none" stroke="#f5a623" stroke-width="22" stroke-dasharray="39.72 351.86" stroke-dashoffset="-280.08" transform="rotate(-90 114 96)">
-      <title>Python: 12.0%</title>
+    <circle cx="114" cy="96" r="56" fill="none" stroke="#f5a623" stroke-width="22" stroke-dasharray="38.66 351.86" stroke-dashoffset="-277.61" transform="rotate(-90 114 96)">
+      <title>Python: 11.7%</title>
     </circle>
-    <circle cx="114" cy="96" r="56" fill="none" stroke="#f4f1ea" stroke-width="22" stroke-dasharray="8.76 351.86" stroke-dashoffset="-322.3" transform="rotate(-90 114 96)">
-      <title>Kotlin: 3.2%</title>
+    <circle cx="114" cy="96" r="56" fill="none" stroke="#f4f1ea" stroke-width="22" stroke-dasharray="12.42 351.86" stroke-dashoffset="-318.77" transform="rotate(-90 114 96)">
+      <title>Kotlin: 4.2%</title>
     </circle>
-    <circle cx="114" cy="96" r="56" fill="none" stroke="#7b8cde" stroke-width="22" stroke-dasharray="8.06 351.86" stroke-dashoffset="-333.56" transform="rotate(-90 114 96)">
+    <circle cx="114" cy="96" r="56" fill="none" stroke="#7b8cde" stroke-width="22" stroke-dasharray="7.87 351.86" stroke-dashoffset="-333.69" transform="rotate(-90 114 96)">
       <title>JavaScript: 3.0%</title>
     </circle>
-    <circle cx="114" cy="96" r="56" fill="none" stroke="#6c7486" stroke-width="22" stroke-dasharray="5.24 351.86" stroke-dashoffset="-344.12" transform="rotate(-90 114 96)">
+    <circle cx="114" cy="96" r="56" fill="none" stroke="#6c7486" stroke-width="22" stroke-dasharray="5.29 351.86" stroke-dashoffset="-344.06" transform="rotate(-90 114 96)">
       <title>Other: 2.2%</title>
     </circle>
     <text x="114" y="94" text-anchor="middle" font-size="22" font-weight="700" fill="#f4f1ea">4</text>
@@ -26,17 +26,17 @@
     <g transform="translate(218 62)">
       <rect x="0" y="0" width="14" height="14" rx="3.5" fill="#e8453c"/>
       <text x="22" y="13" font-size="17" font-weight="600" fill="#f4f1ea">TypeScript</text>
-      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#b4bac8">79.6%</text>
+      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#b4bac8">78.9%</text>
     </g>
     <g transform="translate(218 96)">
       <rect x="0" y="0" width="14" height="14" rx="3.5" fill="#f5a623"/>
       <text x="22" y="13" font-size="17" font-weight="600" fill="#f4f1ea">Python</text>
-      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#b4bac8">12.0%</text>
+      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#b4bac8">11.7%</text>
     </g>
     <g transform="translate(218 130)">
       <rect x="0" y="0" width="14" height="14" rx="3.5" fill="#f4f1ea"/>
       <text x="22" y="13" font-size="17" font-weight="600" fill="#f4f1ea">Kotlin</text>
-      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#b4bac8">3.2%</text>
+      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#b4bac8">4.2%</text>
     </g>
     <g transform="translate(494 62)">
       <rect x="0" y="0" width="14" height="14" rx="3.5" fill="#7b8cde"/>
