@@ -84,14 +84,14 @@ import tomllib  # (3)
 - **[newhome-for-youtube](https://github.com/spicyfood2/newhome-for-youtube)** — Local-first Chrome MV3 extension in TypeScript that hides repeat YouTube Home cards on later visits without shifting the grid mid-scroll. ([demo](https://github.com/spicyfood2/newhome-for-youtube/blob/main/docs/assets/demo.gif) · [source](https://github.com/spicyfood2/newhome-for-youtube/tree/main/src) · [tests](https://github.com/spicyfood2/newhome-for-youtube/tree/main/tests) · [privacy](https://spicyfood2.github.io/newhome-for-youtube/privacy.html))
 - **[dinov2-aerial-imagery](https://github.com/spicyfood2/dinov2-aerial-imagery)** — In-progress aerial imagery experiments with DINOv2 (code and results still unpublished). ([status](https://github.com/spicyfood2/dinov2-aerial-imagery#readme))
 
-Python · TypeScript · Kotlin · SQLite · Pydantic · FastAPI · WXT · Playwright · Android SDK
+Python · SQL · TypeScript · Kotlin · Rust · TensorFlow · Pandas · NumPy · SQLite · Pydantic · FastAPI · WXT · Playwright · Android SDK
 
 ---
 
-### Activity
+### Background & Languages
 
-![GitHub contributions by month over the past 12 UTC calendar months, including the current month in progress](assets/activity.svg)
+![spicyfood2 Experience and Education Track Record](assets/cv-timeline.svg)
 
 ![Share of code by bytes across qualifying public repositories owned by spicyfood2](assets/languages.svg)
 
-*Refreshed weekly via [`activity.mjs`](activity.mjs) from GitHub's public APIs (excludes forks, archives, templates, mirrors, and this profile repo).*
+*Language breakdown refreshed weekly via [`activity.mjs`](activity.mjs) from GitHub's public APIs (excludes forks, archives, templates, mirrors, and this profile repo).*
