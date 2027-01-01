@@ -3,70 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  aggregate,
   aggregateLanguages,
-  fetchCalendar,
   fetchPublicLanguageData,
   filterQualifyingRepos,
-  graph,
   languageDonut,
-  monthsFor,
   parseNextLink,
   validateSvg,
 } from './activity.mjs';
-
-function makeDays(fromIso, toIso, countFn = () => 1) {
-  const days = [];
-  const start = Date.parse(fromIso + 'T00:00:00Z');
-  const end = Date.parse(toIso + 'T00:00:00Z');
-  for (let ts = start; ts <= end; ts += 86400000) {
-    const date = new Date(ts).toISOString().slice(0, 10);
-    days.push({ date, contributionCount: countFn(date) });
-  }
-  return days;
-}
-
-test('UTC year rollover spans preceding 11 months plus current month', () => {
-  const now = new Date('2026-01-15T12:00:00Z');
-  const months = monthsFor(now);
-  assert.equal(months.length, 12);
-  assert.equal(months[0].key, '2025-02');
-  assert.equal(months[11].key, '2026-01');
-  const days = makeDays('2025-02-01', '2026-01-15', () => 2);
-  const aggregated = aggregate(days, now);
-  assert.equal(aggregated[0].n, 28 * 2);
-  assert.equal(aggregated[11].n, 15 * 2);
-});
-
-test('leap day 2024-02-29 is accepted in leap year and rejected in non-leap year', () => {
-  const leapNow = new Date('2024-03-10T00:00:00Z');
-  const leapDays = makeDays('2023-04-01', '2024-03-10', (d) => (d === '2024-02-29' ? 5 : 1));
-  const leapAgg = aggregate(leapDays, leapNow);
-  assert.equal(leapAgg.find((m) => m.key === '2024-02').n, 28 + 5);
-
-  const nonLeapNow = new Date('2025-03-10T00:00:00Z');
-  const badDays = [
-    ...makeDays('2024-04-01', '2025-03-10', () => 1),
-    { date: '2025-02-29', contributionCount: 1 },
-  ];
-  assert.throws(() => aggregate(badDays, nonLeapNow), /Unexpected calendar data/);
-});
-
-test('duplicate dates, missing days, and malformed values throw', () => {
-  const now = new Date('2026-06-05T00:00:00Z');
-  const base = makeDays('2025-07-01', '2026-06-05', () => 1);
-
-  // Duplicate date
-  assert.throws(() => aggregate([...base, { date: '2026-06-01', contributionCount: 1 }], now));
-  // Missing day
-  assert.throws(() => aggregate(base.slice(1), now), /Incomplete calendar/);
-  // Negative count
-  const neg = [...base.slice(0, -1), { date: '2026-06-05', contributionCount: -1 }];
-  assert.throws(() => aggregate(neg, now));
-  // Non-integer count
-  const nanDay = [...base.slice(0, -1), { date: '2026-06-05', contributionCount: 1.5 }];
-  assert.throws(() => aggregate(nanDay, now));
-});
 
 test('filterQualifyingRepos excludes private, forks, archives, templates, mirrors, foreign owners, and profile repo', () => {
   const repos = [
@@ -102,14 +45,8 @@ test('aggregateLanguages caps at 4 named + Other, rounds cleanly to 100.0%, and 
   assert.equal(Number(sumPct.toFixed(1)), 100.0);
 });
 
-test('SVG renderers escape XML and handle zero, single, and multi-language states cleanly', () => {
+test('languageDonut escapes XML and handles zero, single, and multi-language states cleanly', () => {
   const now = new Date('2026-12-29T12:00:00Z');
-  const days = makeDays('2026-01-01', '2026-12-29', () => 1);
-  const activitySvg = graph(aggregate(days, now), now);
-  assert.ok(activitySvg.startsWith('<svg '));
-  assert.ok(activitySvg.includes('Dec*'));
-  assert.ok(activitySvg.includes('in progress'));
-  assert.ok(!activitySvg.includes('commits'));
 
   const zeroSvg = languageDonut({ totalBytes: 0, categories: [], repoCount: 0 }, now);
   assert.ok(zeroSvg.includes('No language bytes recorded'));
@@ -183,9 +120,9 @@ test('fetchPublicLanguageData follows Link pagination and rejects HTTP failures'
   // Failing request throws cleanly
   await assert.rejects(
     () =>
-      fetchCalendar(new Date('2026-12-29T00:00:00Z'), {
+      fetchPublicLanguageData({
         token: 'fake',
-        fetchImpl: async () => ({ ok: false, status: 503, json: async () => ({}) }),
+        fetchImpl: async () => ({ ok: false, status: 503, headers: new Map(), json: async () => ({}) }),
       }),
     /failed: 503/
   );

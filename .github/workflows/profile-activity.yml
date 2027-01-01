@@ -1,4 +1,4 @@
-name: Refresh profile charts
+name: Refresh profile language chart
 
 on:
   schedule:
@@ -37,7 +37,7 @@ jobs:
         run: node --test activity.test.mjs
 
   update:
-    name: Refresh contribution and language charts
+    name: Refresh language chart
     needs: test
     if: >-
       github.repository == 'spicyfood2/spicyfood2' &&
@@ -57,12 +57,12 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
-      - name: Generate charts from GitHub's public APIs
+      - name: Generate language chart from GitHub's public API
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node activity.mjs
 
-      - name: Publish chart assets only when changed
+      - name: Publish language chart only when changed
         shell: bash
         run: |
           set -euo pipefail
