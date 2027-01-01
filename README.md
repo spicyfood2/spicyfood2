@@ -1,71 +1,97 @@
-![Bhavye (@spicyfood2) · Computer vision and data science](assets/terrain.svg)
+![spicyfood2 — Computer Vision, Data Science & Local Tools](assets/hero-viewfinder.svg)
 
-I’m Bhavye, a developer based in Germany focused on data science, machine learning, and computer vision—building local-first tools whose outputs can be traced back to their inputs and math.
+Hey, I'm **spicyfood2**. Based in Germany, messing with computer vision, data science, and local-first tools that don't phone home. Looking for internships or working student roles in ML, CV, or data science.
 
-Open to **internships and working student roles** in data science, ML, and computer vision.
+![spicyfood2 CRT Breakout Mini-Arcade](assets/arcade-breakout.svg)
 
-## Selected work
+---
 
-<table width="100%">
-  <tr>
-    <td width="25%" align="center">
-      <img src="assets/thumbs/atlas.svg" width="160" height="95" alt="Upgrade Atlas thumbnail">
-    </td>
-    <td width="75%" valign="middle">
-      <strong><a href="https://github.com/spicyfood2/upgrade-atlas">Upgrade Atlas</a></strong> · Python · SQLite · FastAPI<br>
-      Targeted Python 3.12 → 3.13 AST migration checker for the 19 PEP 594 stdlib removals with a normalized SQLite catalog and read-only OpenAPI service.<br>
-      <a href="https://github.com/spicyfood2/upgrade-atlas/blob/main/examples/sample_report.html">Sample report</a> ·
-      <a href="https://github.com/spicyfood2/upgrade-atlas/blob/main/docs/schema.sql">SQLite schema</a> ·
-      <a href="https://github.com/spicyfood2/upgrade-atlas/tree/main/tests">Tests</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="25%" align="center">
-      <img src="assets/thumbs/framepick.svg" width="160" height="95" alt="FramePick thumbnail">
-    </td>
-    <td width="75%" valign="middle">
-      <strong><a href="https://github.com/spicyfood2/framepick">FramePick</a></strong> · Kotlin · Android · Computer Vision<br>
-      Offline, zero-permission Android app comparing photo sharpness via discrete Laplacian variance with Welford stability and an explicit sensor-noise counterexample.<br>
-      <a href="https://github.com/spicyfood2/framepick/blob/main/docs/assets/framepick-emulator-demo.png">Emulator demo</a> ·
-      <a href="https://github.com/spicyfood2/framepick#quickstart--build-from-source">Build guide</a> ·
-      <a href="https://github.com/spicyfood2/framepick/actions/workflows/ci.yml">Android CI</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="25%" align="center">
-      <img src="assets/thumbs/newhome.svg" width="160" height="95" alt="NewHome for YouTube thumbnail">
-    </td>
-    <td width="75%" valign="middle">
-      <strong><a href="https://github.com/spicyfood2/newhome-for-youtube">NewHome for YouTube</a></strong> · TypeScript · Chrome MV3 · Playwright<br>
-      Local-first Chrome extension that hides repeat YouTube Home recommendations on later visits without shifting the grid mid-scroll.<br>
-      <a href="https://github.com/spicyfood2/newhome-for-youtube/blob/main/docs/assets/demo.gif">Demo</a> ·
-      <a href="https://github.com/spicyfood2/newhome-for-youtube/tree/main/src">Source</a> ·
-      <a href="https://github.com/spicyfood2/newhome-for-youtube/tree/main/tests">Tests</a> ·
-      <a href="https://spicyfood2.github.io/newhome-for-youtube/privacy.html">Privacy policy</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="25%" align="center">
-      <img src="assets/thumbs/aerial.svg" width="160" height="95" alt="DINOv2 for aerial imagery thumbnail">
-    </td>
-    <td width="75%" valign="middle">
-      <strong><a href="https://github.com/spicyfood2/dinov2-aerial-imagery">DINOv2 for aerial imagery</a></strong> · In development<br>
-      Ongoing computer vision experiments with DINOv2 on aerial imagery; code and results are unpublished.<br>
-      <a href="https://github.com/spicyfood2/dinov2-aerial-imagery#readme">Project status</a>
-    </td>
-  </tr>
-</table>
+### Mini-Game 1 · Focus or Noise?
 
-## Core stack
+From [FramePick](https://github.com/spicyfood2/framepick) — every score is discrete 4-neighbor Laplacian variance on a `256×256` grayscale center crop. Click a frame below to test your eye against the math.
 
-- **Languages:** Python, TypeScript, Kotlin, SQL
-- **Data, APIs & Platforms:** SQLite, Pydantic, FastAPI, Android SDK, Chrome Manifest V3 / WXT, Node.js
-- **Verification & Tooling:** pytest, Hypothesis, Vitest, Playwright, `@axe-core/playwright`, Ruff, Mypy, ESLint
+![Round 1: Frame A vs Frame B Optical Sharpness Plate](assets/game-focus-r1.svg)
 
-## GitHub at a glance
+<details>
+<summary><kbd>Pick Frame A</kbd></summary>
+
+**Hit.** Frame A's crisp bar transitions drive high Laplacian variance (`5,529.1` vs `113.3` on FramePick's calibration pair). Easy warm-up — now try Round 2.
+
+</details>
+
+<details>
+<summary><kbd>Pick Frame B</kbd></summary>
+
+**Miss.** Soft blurred edges flatten second-derivative intensity jumps (`113.3` vs `5,529.1`). Try Frame A — or jump to Round 2 where the math gets weird.
+
+</details>
+
+![Round 2: Clean Sharp vs Noisy Blur Counterexample](assets/game-focus-r2.svg)
+
+<details>
+<summary><kbd>Pick Frame A (Clean Sharp)</kbd></summary>
+
+**Your eyes are right. The raw math gets fooled.** On FramePick's calibration chart, adding zero-mean sensor noise ($\sigma = 26$) to a blurred image spikes its raw Laplacian variance to **`12,510.8`** — beating the clean sharp image (`8,794.9`). That's why FramePick warns you to compare shots taken under similar lighting.
+
+</details>
+
+<details>
+<summary><kbd>Pick Frame B (Blur + High ISO)</kbd></summary>
+
+**Correct — on the raw metric.** High-ISO speckle looks like steep pixel-to-pixel edges to a 4-neighbor Laplacian, inflating a visibly blurry frame to **`12,510.8`** vs **`8,794.9`** for the sharp original. Inspect the full counterexample in [FramePick](https://github.com/spicyfood2/framepick#counterexample-when-the-score-can-mislead).
+
+</details>
+
+---
+
+### Mini-Game 2 · Dead Battery? (Python 3.13 Import Minefield)
+
+Imagine a folder containing `app.py` and a local file `pipes.py`. Which import below gets flagged **`HIGH`** by [Upgrade Atlas](https://github.com/spicyfood2/upgrade-atlas) on Python 3.13?
+
+```python
+import imghdr   # (1)
+import pipes    # (2)  note: local pipes.py sits in this directory
+import tomllib  # (3)
+```
+
+<details>
+<summary><kbd>(1) import imghdr</kbd></summary>
+
+**`HIGH` — Caught.** `imghdr` is one of the 19 standard-library modules removed in Python 3.13 under PEP 594. `upgrade-atlas scan` exits with code `2` and links straight to the file, line, and PEP 594 anchor.
+
+</details>
+
+<details>
+<summary><kbd>(2) import pipes</kbd></summary>
+
+**`MEDIUM (local_shadowing)`.** `pipes` was removed in Python 3.13, but because `pipes.py` exists inside the scanned tree and `upgrade-atlas` never executes target code, it flags it at medium confidence with a `local_shadowing` warning instead of guessing `sys.path`.
+
+</details>
+
+<details>
+<summary><kbd>(3) import tomllib</kbd></summary>
+
+**`CLEAN` (exit `0`).** `tomllib` was added in Python 3.11 and survives untouched in 3.13.
+
+</details>
+
+---
+
+### Repos
+
+- **[upgrade-atlas](https://github.com/spicyfood2/upgrade-atlas)** — Static AST checker for Python 3.13's 19 PEP 594 stdlib removals with a SQLite catalog, `--format json`, and a local read-only FastAPI/OpenAPI server. ([sample report](https://github.com/spicyfood2/upgrade-atlas/blob/main/examples/sample_report.html) · [schema](https://github.com/spicyfood2/upgrade-atlas/blob/main/docs/schema.sql) · [tests](https://github.com/spicyfood2/upgrade-atlas/tree/main/tests))
+- **[framepick](https://github.com/spicyfood2/framepick)** — Offline, zero-permission Android app in Kotlin comparing photo sharpness with Welford Laplacian variance, rotation-safe `ComparisonViewModel`, and Swap A/B. ([emulator demo](https://github.com/spicyfood2/framepick/blob/main/docs/assets/framepick-emulator-demo.png) · [build guide](https://github.com/spicyfood2/framepick#quickstart--build-from-source) · [Android CI](https://github.com/spicyfood2/framepick/actions/workflows/ci.yml))
+- **[newhome-for-youtube](https://github.com/spicyfood2/newhome-for-youtube)** — Local-first Chrome MV3 extension in TypeScript that hides repeat YouTube Home cards on later visits without shifting the grid mid-scroll. ([demo](https://github.com/spicyfood2/newhome-for-youtube/blob/main/docs/assets/demo.gif) · [source](https://github.com/spicyfood2/newhome-for-youtube/tree/main/src) · [tests](https://github.com/spicyfood2/newhome-for-youtube/tree/main/tests) · [privacy](https://spicyfood2.github.io/newhome-for-youtube/privacy.html))
+- **[dinov2-aerial-imagery](https://github.com/spicyfood2/dinov2-aerial-imagery)** — In-progress aerial imagery experiments with DINOv2 (code and results still unpublished). ([status](https://github.com/spicyfood2/dinov2-aerial-imagery#readme))
+
+Python · TypeScript · Kotlin · SQLite · Pydantic · FastAPI · WXT · Playwright · Android SDK
+
+---
+
+### Activity
 
 ![GitHub contributions by month over the past 12 UTC calendar months, including the current month in progress](assets/activity.svg)
 
 ![Share of code by bytes across qualifying public repositories owned by spicyfood2](assets/languages.svg)
 
-*Public contribution totals and public repository language byte share, refreshed weekly via [`activity.mjs`](activity.mjs) from GitHub’s public APIs (excludes forks, archives, templates, mirrors, and this profile repository).*
+*Refreshed weekly via [`activity.mjs`](activity.mjs) from GitHub's public APIs (excludes forks, archives, templates, mirrors, and this profile repo).*

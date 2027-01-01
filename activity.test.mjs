@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 import {
   aggregate,
   aggregateLanguages,
@@ -218,4 +220,31 @@ test('parseNextLink pins api.github.com origin and validateSvg rejects mixed-cas
     new Date('2026-12-29T00:00:00Z')
   );
   assert.ok(jsSvg.includes('JavaScript'));
+});
+
+test('all committed SVGs pass validateSvg and every README image path resolves to a file', () => {
+  function walkSvgs(dir) {
+    const found = [];
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) found.push(...walkSvgs(full));
+      else if (entry.name.endsWith('.svg')) found.push(full);
+    }
+    return found;
+  }
+
+  const svgs = walkSvgs('assets');
+  assert.ok(svgs.length >= 6, 'Expected profile SVG assets to be present');
+  for (const svgPath of svgs) {
+    validateSvg(readFileSync(svgPath, 'utf8'));
+  }
+
+  const readme = readFileSync('README.md', 'utf8');
+  const imgPaths = [...readme.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)]
+    .map((m) => m[1])
+    .filter((p) => !/^https?:\/\//.test(p));
+  assert.ok(imgPaths.length >= 6, 'Expected README to reference profile visuals');
+  for (const rel of imgPaths) {
+    assert.ok(existsSync(rel), `Missing README image asset: ${rel}`);
+  }
 });

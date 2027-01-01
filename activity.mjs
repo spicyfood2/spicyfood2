@@ -251,35 +251,35 @@ export function graph(months, now) {
   <desc id="detail">Monthly totals from the public GitHub contribution calendar. ${escapeXml(currentMonthName)} is in progress. ${escapeXml(describe)}.</desc>
   <defs>
     <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#68efbb" stop-opacity=".42"/>
-      <stop offset="1" stop-color="#68efbb" stop-opacity=".025"/>
+      <stop stop-color="#f5a623" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#f5a623" stop-opacity=".02"/>
     </linearGradient>
   </defs>
-  <rect width="778" height="238" x="1" y="1" rx="16" fill="#0a171e" stroke="#345d64" stroke-width="2"/>
-  <path d="M1 49H779M238 68V216" stroke="#223d44" stroke-width="1.5"/>
-  <circle cx="24" cy="25" r="5" fill="#ff9389"/><circle cx="42" cy="25" r="5" fill="#f3c876"/><circle cx="60" cy="25" r="5" fill="#6ce6b0"/>
+  <rect width="778" height="238" x="1" y="1" rx="14" fill="#0d0e11" stroke="#2a2f3b" stroke-width="2"/>
+  <path d="M1 49H779M238 68V216" stroke="#232732" stroke-width="1.5"/>
+  <circle cx="24" cy="25" r="5" fill="#e8453c"/><circle cx="42" cy="25" r="5" fill="#f5a623"/><circle cx="60" cy="25" r="5" fill="#596070"/>
   <g font-family="Consolas, monospace" font-size="16">
-    <text x="86" y="31" fill="#86e6c4">spicyfood2 <tspan fill="#99b6be">~/github</tspan> $ <tspan fill="#dcecee">node activity.mjs</tspan></text>
-    <text x="754" y="31" text-anchor="end" fill="#a9c5ca">${escapeXml(dateText)} UTC</text>
+    <text x="86" y="31" fill="#f5a623">spicyfood2 <tspan fill="#8c92a0">~/github</tspan> $ <tspan fill="#f4f1ea">node activity.mjs</tspan></text>
+    <text x="754" y="31" text-anchor="end" fill="#8c92a0">${escapeXml(dateText)} UTC</text>
   </g>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="24" y="96" font-size="22" font-weight="600" fill="#e9f8f6">Contributions</text>
-    <text x="22" y="156" font-size="${sum >= 100000 ? 38 : 56}" font-weight="700" fill="#81edc4">${escapeXml(sum.toLocaleString('en-US'))}</text>
-    <text x="24" y="188" font-size="16" fill="#a9c5ca">Last 12 UTC months</text>
-    <text x="24" y="212" font-size="15" fill="#88aeb8">* ${escapeXml(currentMonthName)} in progress</text>
-    <path d="M274 86H747M274 129H747M274 172H747" stroke="#33505a" fill="none" stroke-dasharray="4 5"/>
+    <text x="24" y="96" font-size="22" font-weight="600" fill="#f4f1ea">Contributions</text>
+    <text x="22" y="156" font-size="${sum >= 100000 ? 38 : 56}" font-weight="700" fill="#f5a623">${escapeXml(sum.toLocaleString('en-US'))}</text>
+    <text x="24" y="188" font-size="16" fill="#b4bac8">Last 12 UTC months</text>
+    <text x="24" y="212" font-size="15" fill="#8c92a0">* ${escapeXml(currentMonthName)} in progress</text>
+    <path d="M274 86H747M274 129H747M274 172H747" stroke="#2b3140" fill="none" stroke-dasharray="4 5"/>
     <path d="${line} L747 172H274Z" fill="url(#fill)"/>
-    <path d="${line}" stroke="#6ce5b9" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <path d="${line}" stroke="#f5a623" stroke-width="3" fill="none" stroke-linejoin="round"/>
     ${points
       .map(([x, y], i) => {
         const m = months[i];
-        const ink = m.n ? '#84efc4' : '#95b2ba';
+        const ink = m.n ? '#f5a623' : '#8c92a0';
         const label = i === 11 ? `${m.name}*` : m.name;
         return `<g text-anchor="middle">
       <title>${escapeXml(m.name)} ${escapeXml(m.key.slice(0, 4))} · ${m.n} contributions${i === 11 ? ' (in progress)' : ''}</title>
-      ${i === 11 ? `<circle cx="${x}" cy="${y}" r="11" fill="#6ce5b9" opacity=".16"/>` : ''}
-      <circle cx="${x}" cy="${y}" r="${m.n ? 5 : 3.8}" fill="${m.n ? '#95f8d2' : '#56838a'}" stroke="#0a171e" stroke-width="1.5"/>
-      ${m.n ? `<text x="${x}" y="${y - 13}" fill="#ddfff2" font-size="${m.n >= 1000 ? 13 : 15}">${m.n}</text>` : ''}
+      ${i === 11 ? `<circle cx="${x}" cy="${y}" r="11" fill="#e8453c" opacity=".24"/>` : ''}
+      <circle cx="${x}" cy="${y}" r="${m.n ? 5 : 3.8}" fill="${i === 11 && m.n ? '#e8453c' : m.n ? '#f5a623' : '#4d5465'}" stroke="#0d0e11" stroke-width="1.5"/>
+      ${m.n ? `<text x="${x}" y="${y - 13}" fill="#f4f1ea" font-size="${m.n >= 1000 ? 13 : 15}">${m.n}</text>` : ''}
       <text x="${x}" y="206" font-size="15" fill="${ink}">${escapeXml(label)}</text>
     </g>`;
       })
@@ -291,7 +291,7 @@ export function graph(months, now) {
   return svg;
 }
 
-const LANG_PALETTE = ['#68efbb', '#76b8ff', '#f3b863', '#b09cf9', '#8ba7b2'];
+const LANG_PALETTE = ['#e8453c', '#f5a623', '#f4f1ea', '#7b8cde', '#6c7486'];
 
 export function languageDonut({ totalBytes, categories, repoCount = 0 }, now) {
   const dateText = iso(now);
@@ -308,22 +308,22 @@ export function languageDonut({ totalBytes, categories, repoCount = 0 }, now) {
   let legend = '';
 
   if (totalBytes === 0 || categories.length === 0) {
-    rings = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2a4c57" stroke-width="${strokeWidth}"/>
-    <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="15" fill="#99b6be">No data</text>`;
-    legend = `<text x="218" y="96" font-size="17" fill="#dceef2">No language bytes recorded in qualifying public repositories yet.</text>
-    <text x="218" y="124" font-size="15" fill="#8eaeb8">Excludes forks, archives, templates, mirrors, and this profile repo.</text>`;
+    rings = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2a2f3b" stroke-width="${strokeWidth}"/>
+    <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="15" fill="#8c92a0">No data</text>`;
+    legend = `<text x="218" y="96" font-size="17" fill="#f4f1ea">No language bytes recorded in qualifying public repositories yet.</text>
+    <text x="218" y="124" font-size="15" fill="#8c92a0">Excludes forks, archives, templates, mirrors, and this profile repo.</text>`;
   } else if (categories.length === 1) {
     const only = categories[0];
     const color = LANG_PALETTE[0];
     rings = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${strokeWidth}">
       <title>${escapeXml(only.name)}: 100.0%</title>
     </circle>
-    <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="22" font-weight="700" fill="#e9f8f6">${repoCount}</text>
-    <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="14" fill="#9cbac3">${repoCount === 1 ? 'public repo' : 'public repos'}</text>`;
+    <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="22" font-weight="700" fill="#f4f1ea">${repoCount}</text>
+    <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="14" fill="#8c92a0">${repoCount === 1 ? 'public repo' : 'public repos'}</text>`;
     legend = `<g transform="translate(218 68)">
       <rect x="0" y="0" width="14" height="14" rx="4" fill="${color}"/>
-      <text x="24" y="13" font-size="18" font-weight="600" fill="#e9f8f6">${escapeXml(only.name)}</text>
-      <text x="24" y="40" font-size="16" fill="#84efc4">100.0% of code bytes across ${escapeXml(repoLabel)}</text>
+      <text x="24" y="13" font-size="18" font-weight="600" fill="#f4f1ea">${escapeXml(only.name)}</text>
+      <text x="24" y="40" font-size="16" fill="#f5a623">100.0% of code bytes across ${escapeXml(repoLabel)}</text>
     </g>`;
   } else {
     let offset = 0;
@@ -339,10 +339,10 @@ export function languageDonut({ totalBytes, categories, repoCount = 0 }, now) {
       <title>${escapeXml(cat.name)}: ${cat.percent.toFixed(1)}%</title>
     </circle>`;
     });
-    rings = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#152b34" stroke-width="${strokeWidth}"/>
+    rings = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1b1f29" stroke-width="${strokeWidth}"/>
     ${segments.join('\n    ')}
-    <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="22" font-weight="700" fill="#e9f8f6">${repoCount}</text>
-    <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="14" fill="#9cbac3">${repoCount === 1 ? 'public repo' : 'public repos'}</text>`;
+    <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="22" font-weight="700" fill="#f4f1ea">${repoCount}</text>
+    <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="14" fill="#8c92a0">${repoCount === 1 ? 'public repo' : 'public repos'}</text>`;
 
     legend = categories
       .map((cat, idx) => {
@@ -353,8 +353,8 @@ export function languageDonut({ totalBytes, categories, repoCount = 0 }, now) {
         const y = 62 + row * 34;
         return `<g transform="translate(${x} ${y})">
       <rect x="0" y="0" width="14" height="14" rx="3.5" fill="${color}"/>
-      <text x="22" y="13" font-size="17" font-weight="600" fill="#e9f8f6">${escapeXml(cat.name)}</text>
-      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#a9c5ca">${cat.percent.toFixed(1)}%</text>
+      <text x="22" y="13" font-size="17" font-weight="600" fill="#f4f1ea">${escapeXml(cat.name)}</text>
+      <text x="246" y="13" text-anchor="end" font-family="Consolas, monospace" font-size="16" fill="#b4bac8">${cat.percent.toFixed(1)}%</text>
     </g>`;
       })
       .join('\n    ');
@@ -363,13 +363,13 @@ export function languageDonut({ totalBytes, categories, repoCount = 0 }, now) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="780" height="192" viewBox="0 0 780 192" role="img" aria-labelledby="lang-title lang-desc">
   <title id="lang-title">Language byte share across ${escapeXml(repoLabel)} as of ${escapeXml(dateText)} UTC</title>
   <desc id="lang-desc">Share of code by bytes in public repositories owned by spicyfood2 (clockwise from top): ${escapeXml(descParts || 'no data')}.</desc>
-  <rect width="778" height="190" x="1" y="1" rx="16" fill="#0a171e" stroke="#345d64" stroke-width="2"/>
+  <rect width="778" height="190" x="1" y="1" rx="14" fill="#0d0e11" stroke="#2a2f3b" stroke-width="2"/>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="218" y="38" font-size="20" font-weight="600" fill="#e9f8f6">Languages</text>
-    <text x="754" y="37" text-anchor="end" font-family="Consolas, monospace" font-size="15" fill="#8eaeb8">${escapeXml(dateText)} UTC</text>
+    <text x="218" y="38" font-size="20" font-weight="600" fill="#f4f1ea">Languages</text>
+    <text x="754" y="37" text-anchor="end" font-family="Consolas, monospace" font-size="15" fill="#8c92a0">${escapeXml(dateText)} UTC</text>
     ${rings}
     ${legend}
-    <text x="218" y="174" font-size="15" fill="#8eaeb8">Share of code by bytes in my public projects.</text>
+    <text x="218" y="174" font-size="15" fill="#8c92a0">Share of code by bytes in my public projects.</text>
   </g>
 </svg>\n`;
 
