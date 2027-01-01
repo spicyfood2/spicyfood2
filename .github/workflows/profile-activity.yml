@@ -1,8 +1,8 @@
-name: Refresh profile language chart
+name: Refresh profile desk weather and metrics
 
 on:
   schedule:
-    - cron: '17 6 * * 1'
+    - cron: '0 */3 * * *'
   workflow_dispatch:
   pull_request:
   push:
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   test:
-    name: Unit test chart generators
+    name: Unit test SVG generators
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -33,11 +33,11 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
-      - name: Run offline chart unit tests
+      - name: Run offline unit tests
         run: node --test activity.test.mjs
 
   update:
-    name: Refresh language chart
+    name: Refresh desk weather and metrics SVGs
     needs: test
     if: >-
       github.repository == 'spicyfood2/spicyfood2' &&
@@ -57,19 +57,19 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
-      - name: Generate language chart from GitHub's public API
+      - name: Generate desk weather and metrics SVGs
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node activity.mjs
 
-      - name: Publish language chart only when changed
+      - name: Publish updated SVGs only when changed
         shell: bash
         run: |
           set -euo pipefail
-          git add -- assets/languages.svg
+          git add -- assets/desk-weather.svg assets/metrics-overview.svg assets/languages.svg
           if git diff --cached --quiet; then
-            echo "Charts already current"
+            echo "SVGs already current"
             exit 0
           fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh profile language chart" -- assets/languages.svg
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh profile desk weather and metrics" -- assets/desk-weather.svg assets/metrics-overview.svg assets/languages.svg
           git push origin HEAD:refs/heads/main
