@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">spicyfood2 — Computer Vision, Data Science &amp; Local Tools</title>
+  <desc id="hero-desc">Optical camera viewfinder banner for spicyfood2 with animated focus lock brackets, aerial patch reticle, and Laplacian sharpness meter.</desc>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .reticle { animation: lockPulse 4.8s ease-in-out infinite; transform-origin: 914px 142px; }
+      .needle { animation: sweep 4.8s ease-in-out infinite; }
+      .scanline { animation: tileScan 6.4s steps(4, end) infinite; }
+      .blink { animation: recBlink 1.8s steps(1, end) infinite; }
+      .b4, .b5 { animation: peakPulse 4.8s ease-in-out infinite; transform-origin: center 204px; }
+    }
+    @keyframes lockPulse {
+      0%, 100% { transform: scale(1.16); opacity: 0.65; }
+      38%, 68% { transform: scale(1.0); opacity: 1; }
+    }
+    @keyframes sweep {
+      0%, 100% { transform: translateX(0px); }
+      40%, 66% { transform: translateX(256px); }
+      82% { transform: translateX(192px); }
+    }
+    @keyframes tileScan {
+      0% { transform: translate(0px, 0px); }
+      25% { transform: translate(46px, 0px); }
+      50% { transform: translate(92px, 46px); }
+      75% { transform: translate(46px, 92px); }
+      100% { transform: translate(0px, 0px); }
+    }
+    @keyframes recBlink {
+      0%, 58%, 100% { opacity: 1; }
+      60%, 98% { opacity: 0.2; }
+    }
+    @keyframes peakPulse {
+      0%, 100% { transform: scaleY(0.55); }
+      40%, 66% { transform: scaleY(1.0); }
+    }
+  </style>
+  <defs>
+    <pattern id="microgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#1b1f29" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Camera viewfinder body -->
+  <rect x="1" y="1" width="1198" height="298" rx="18" fill="#0d0e11" stroke="#2a2f3b" stroke-width="2"/>
+  <rect x="10" y="10" width="1180" height="280" rx="12" fill="url(#microgrid)"/>
+
+  <!-- Optical outer crop corners -->
+  <g fill="none" stroke="#5b6273" stroke-width="2">
+    <path d="M32 54 V32 H54"/>
+    <path d="M1146 32 H1168 V54"/>
+    <path d="M32 246 V268 H54"/>
+    <path d="M1146 268 H1168 V246"/>
+  </g>
+
+  <!-- Top telemetry bar -->
+  <g font-family="Consolas, Menlo, monospace" font-size="14">
+    <circle class="blink" cx="68" cy="48" r="5" fill="#e8453c"/>
+    <text x="82" y="53" fill="#e8453c" font-weight="700">AF-S</text>
+    <text x="136" y="53" fill="#8c92a0">256x256 // LAPLACIAN</text>
+    <text x="352" y="53" fill="#f5a623">ISO 100</text>
+    <text x="1142" y="53" text-anchor="end" fill="#8c92a0">DE // LOCAL-FIRST</text>
+  </g>
+
+  <!-- Main handle wordmark -->
+  <text x="60" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="98" font-weight="800" letter-spacing="-4" fill="#f4f1ea">spicyfood<tspan fill="#e8453c">2</tspan></text>
+  <text x="64" y="206" font-family="Consolas, Menlo, monospace" font-size="18" fill="#b4bac8">vision · data science · zero-bloat tools</text>
+
+  <!-- Bottom optical focus distance scale -->
+  <g>
+    <line x1="64" y1="256" x2="704" y2="256" stroke="#363c4b" stroke-width="1.5"/>
+    <line x1="64" y1="256" x2="64" y2="244" stroke="#f5a623" stroke-width="1.4"/>
+    <line x1="80" y1="256" x2="80" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="96" y1="256" x2="96" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="112" y1="256" x2="112" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="128" y1="256" x2="128" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="144" y1="256" x2="144" y2="248" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="160" y1="256" x2="160" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="176" y1="256" x2="176" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="192" y1="256" x2="192" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="208" y1="256" x2="208" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="224" y1="256" x2="224" y2="244" stroke="#f5a623" stroke-width="1.4"/>
+    <line x1="240" y1="256" x2="240" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="256" y1="256" x2="256" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="272" y1="256" x2="272" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="288" y1="256" x2="288" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="304" y1="256" x2="304" y2="248" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="320" y1="256" x2="320" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="336" y1="256" x2="336" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="352" y1="256" x2="352" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="368" y1="256" x2="368" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="384" y1="256" x2="384" y2="244" stroke="#f5a623" stroke-width="1.4"/>
+    <line x1="400" y1="256" x2="400" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="416" y1="256" x2="416" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="432" y1="256" x2="432" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="448" y1="256" x2="448" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="464" y1="256" x2="464" y2="248" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="480" y1="256" x2="480" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="496" y1="256" x2="496" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="512" y1="256" x2="512" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="528" y1="256" x2="528" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="544" y1="256" x2="544" y2="244" stroke="#f5a623" stroke-width="1.4"/>
+    <line x1="560" y1="256" x2="560" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="576" y1="256" x2="576" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="592" y1="256" x2="592" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="608" y1="256" x2="608" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="624" y1="256" x2="624" y2="248" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="640" y1="256" x2="640" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="656" y1="256" x2="656" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="672" y1="256" x2="672" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="688" y1="256" x2="688" y2="252" stroke="#494f5e" stroke-width="1.4"/>
+    <line x1="704" y1="256" x2="704" y2="244" stroke="#f5a623" stroke-width="1.4"/>
+    <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#8c92a0">
+      <text x="64" y="274">SOFT</text>
+      <text x="384" y="274" text-anchor="middle" fill="#f5a623">FOCUS LOCK</text>
+      <text x="704" y="274" text-anchor="end">NOISE</text>
+    </g>
+    <g class="needle">
+      <polygon points="128,236 121,226 135,226" fill="#f5a623"/>
+      <line x1="128" y1="236" x2="128" y2="260" stroke="#f5a623" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Divider rule -->
+  <line x1="786" y1="42" x2="786" y2="262" stroke="#242936" stroke-width="1.5"/>
+
+  <!-- Right optical patch viewfinder -->
+  <g>
+    <rect x="824" y="52" width="42" height="42" rx="3" fill="#14171f" stroke="#272c38" stroke-width="1"/><rect x="870" y="52" width="42" height="42" rx="3" fill="#181c26" stroke="#272c38" stroke-width="1"/><rect x="916" y="52" width="42" height="42" rx="3" fill="#14171f" stroke="#272c38" stroke-width="1"/><rect x="962" y="52" width="42" height="42" rx="3" fill="#181c26" stroke="#272c38" stroke-width="1"/><rect x="824" y="98" width="42" height="42" rx="3" fill="#181c26" stroke="#272c38" stroke-width="1"/><rect x="870" y="98" width="42" height="42" rx="3" fill="#14171f" stroke="#272c38" stroke-width="1"/><rect x="916" y="98" width="42" height="42" rx="3" fill="#181c26" stroke="#272c38" stroke-width="1"/><rect x="962" y="98" width="42" height="42" rx="3" fill="#14171f" stroke="#272c38" stroke-width="1"/><rect x="824" y="144" width="42" height="42" rx="3" fill="#14171f" stroke="#272c38" stroke-width="1"/><rect x="870" y="144" width="42" height="42" rx="3" fill="#181c26" stroke="#272c38" stroke-width="1"/><rect x="916" y="144" width="42" height="42" rx="3" fill="#14171f" stroke="#272c38" stroke-width="1"/><rect x="962" y="144" width="42" height="42" rx="3" fill="#181c26" stroke="#272c38" stroke-width="1"/><rect x="824" y="190" width="42" height="42" rx="3" fill="#181c26" stroke="#272c38" stroke-width="1"/><rect x="870" y="190" width="42" height="42" rx="3" fill="#14171f" stroke="#272c38" stroke-width="1"/><rect x="916" y="190" width="42" height="42" rx="3" fill="#181c26" stroke="#272c38" stroke-width="1"/><rect x="962" y="190" width="42" height="42" rx="3" fill="#14171f" stroke="#272c38" stroke-width="1"/>
+    
+    <path d="M832 190 L988 94" stroke="#363d4f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M832 190 L988 94" stroke="#5b6478" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <rect x="880" y="106" width="22" height="14" rx="2" fill="#2b3140" stroke="#5b6478" stroke-width="1"/>
+    <rect x="928" y="152" width="18" height="24" rx="2" fill="#2b3140" stroke="#5b6478" stroke-width="1"/>
+    <circle cx="914" cy="142" r="46" fill="none" stroke="#f5a623" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <circle cx="914" cy="142" r="24" fill="none" stroke="#e8453c" stroke-opacity="0.55" stroke-width="1.5"/>
+    
+    <!-- Animated patch highlight -->
+    <rect class="scanline" x="824" y="52" width="42" height="42" rx="3" fill="#f5a623" fill-opacity="0.14" stroke="#f5a623" stroke-width="1.6"/>
+    <!-- Animated focus lock reticle -->
+    <g class="reticle" fill="none" stroke="#f4f1ea" stroke-width="2.4">
+      <path d="M876 116 V104 H888"/>
+      <path d="M940 104 H952 V116"/>
+      <path d="M876 168 V180 H888"/>
+      <path d="M940 180 H952 V168"/>
+      <circle cx="914" cy="142" r="4" fill="#e8453c" stroke="none"/>
+    </g>
+    <text x="824" y="256" font-family="Consolas, Menlo, monospace" font-size="13" fill="#8c92a0">PATCH GRID 4x4</text>
+  </g>
+
+  <!-- Right edge sharpness histogram -->
+  <g>
+    <rect x="1024" y="88" width="126" height="126" rx="8" fill="#12151c" stroke="#272c38" stroke-width="1.2"/>
+    <text x="1034" y="108" font-family="Consolas, Menlo, monospace" font-size="12" fill="#8c92a0">VAR(L)</text>
+    <text x="1140" y="108" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="12" fill="#f5a623">5529</text>
+    <line x1="1034" y1="204" x2="1142" y2="204" stroke="#363c4b" stroke-width="1.2"/>
+    <rect class="bar b0" x="1034" y="194" width="7" height="10" rx="1.5" fill="#5a6274"/>
+    <rect class="bar b1" x="1045" y="186" width="7" height="18" rx="1.5" fill="#5a6274"/>
+    <rect class="bar b2" x="1056" y="176" width="7" height="28" rx="1.5" fill="#5a6274"/>
+    <rect class="bar b3" x="1067" y="162" width="7" height="42" rx="1.5" fill="#f5a623"/>
+    <rect class="bar b4" x="1078" y="142" width="7" height="62" rx="1.5" fill="#e8453c"/>
+    <rect class="bar b5" x="1089" y="126" width="7" height="78" rx="1.5" fill="#e8453c"/>
+    <rect class="bar b6" x="1100" y="148" width="7" height="56" rx="1.5" fill="#f5a623"/>
+    <rect class="bar b7" x="1111" y="170" width="7" height="34" rx="1.5" fill="#f5a623"/>
+    <rect class="bar b8" x="1122" y="182" width="7" height="22" rx="1.5" fill="#5a6274"/>
+    <rect class="bar b9" x="1133" y="190" width="7" height="14" rx="1.5" fill="#5a6274"/>
+    <text x="1024" y="256" font-family="Consolas, Menlo, monospace" font-size="13" fill="#e8453c">SIGNAL OK</text>
+  </g>
+</svg>

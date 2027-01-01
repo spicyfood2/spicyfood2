@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="240" viewBox="0 0 800 240" role="img" aria-labelledby="arc-title arc-desc">
+  <title id="arc-title">spicyfood2 CRT Breakout Mini-Arcade</title>
+  <desc id="arc-desc">Animated retro Breakout visual in obsidian, signal vermilion, amber, and tungsten white showing a paddle and ball breaking six bricks in a synchronized loop.</desc>
+  <style>
+    .ball { transform: translate(398px, 202px); }
+    .paddle { transform: translateX(356px); }
+    .sc0 { opacity: 1; }
+    .sc1, .sc2, .sc3, .sc4, .sc5, .sc6 { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .ball { animation: ballMove 9s linear infinite; }
+      .paddle { animation: paddleMove 9s linear infinite; }
+      @keyframes ballMove {
+      0% { transform: translate(398px, 202px); }
+      10% { transform: translate(434px, 119px); }
+      18% { transform: translate(426px, 202px); }
+      26% { transform: translate(434px, 98px); }
+      35% { transform: translate(440px, 202px); }
+      44% { transform: translate(434px, 77px); }
+      54% { transform: translate(428px, 202px); }
+      62% { transform: translate(218px, 119px); }
+      70% { transform: translate(224px, 202px); }
+      78% { transform: translate(218px, 98px); }
+      86% { transform: translate(230px, 202px); }
+      93% { transform: translate(578px, 119px); }
+      100% { transform: translate(398px, 202px); }
+      }
+      @keyframes paddleMove {
+      0% { transform: translateX(356px); }
+      10% { transform: translateX(384px); }
+      18% { transform: translateX(384px); }
+      26% { transform: translateX(392px); }
+      35% { transform: translateX(398px); }
+      44% { transform: translateX(386px); }
+      54% { transform: translateX(386px); }
+      62% { transform: translateX(182px); }
+      70% { transform: translateX(182px); }
+      78% { transform: translateX(188px); }
+      86% { transform: translateX(188px); }
+      93% { transform: translateX(356px); }
+      100% { transform: translateX(356px); }
+      }
+      .br_0_5 { animation: pop_br_0_5 9s linear infinite; }
+      @keyframes pop_br_0_5 {
+        0%, 43% { opacity: 1; }
+        44% { opacity: 0.25; }
+        45%, 97% { opacity: 0; }
+        99%, 100% { opacity: 1; }
+      }
+      .br_1_2 { animation: pop_br_1_2 9s linear infinite; }
+      @keyframes pop_br_1_2 {
+        0%, 77% { opacity: 1; }
+        78% { opacity: 0.25; }
+        79%, 97% { opacity: 0; }
+        99%, 100% { opacity: 1; }
+      }
+      .br_1_5 { animation: pop_br_1_5 9s linear infinite; }
+      @keyframes pop_br_1_5 {
+        0%, 25% { opacity: 1; }
+        26% { opacity: 0.25; }
+        27%, 97% { opacity: 0; }
+        99%, 100% { opacity: 1; }
+      }
+      .br_2_2 { animation: pop_br_2_2 9s linear infinite; }
+      @keyframes pop_br_2_2 {
+        0%, 61% { opacity: 1; }
+        62% { opacity: 0.25; }
+        63%, 97% { opacity: 0; }
+        99%, 100% { opacity: 1; }
+      }
+      .br_2_5 { animation: pop_br_2_5 9s linear infinite; }
+      @keyframes pop_br_2_5 {
+        0%, 9% { opacity: 1; }
+        10% { opacity: 0.25; }
+        11%, 97% { opacity: 0; }
+        99%, 100% { opacity: 1; }
+      }
+      .br_2_7 { animation: pop_br_2_7 9s linear infinite; }
+      @keyframes pop_br_2_7 {
+        0%, 92% { opacity: 1; }
+        93% { opacity: 0.25; }
+        94%, 97% { opacity: 0; }
+        99%, 100% { opacity: 1; }
+      }
+      .sc0 { animation: sc_a0 9s steps(1, end) infinite; }
+      @keyframes sc_a0 { 0%, 9% { opacity: 1; } 10%, 98% { opacity: 0; } 99%, 100% { opacity: 1; } }
+      .sc1 { animation: sc_a1 9s steps(1, end) infinite; }
+      @keyframes sc_a1 { 0%, 9% { opacity: 0; } 10%, 25% { opacity: 1; } 26%, 100% { opacity: 0; } }
+      .sc2 { animation: sc_a2 9s steps(1, end) infinite; }
+      @keyframes sc_a2 { 0%, 25% { opacity: 0; } 26%, 43% { opacity: 1; } 44%, 100% { opacity: 0; } }
+      .sc3 { animation: sc_a3 9s steps(1, end) infinite; }
+      @keyframes sc_a3 { 0%, 43% { opacity: 0; } 44%, 61% { opacity: 1; } 62%, 100% { opacity: 0; } }
+      .sc4 { animation: sc_a4 9s steps(1, end) infinite; }
+      @keyframes sc_a4 { 0%, 61% { opacity: 0; } 62%, 77% { opacity: 1; } 78%, 100% { opacity: 0; } }
+      .sc5 { animation: sc_a5 9s steps(1, end) infinite; }
+      @keyframes sc_a5 { 0%, 77% { opacity: 0; } 78%, 92% { opacity: 1; } 93%, 100% { opacity: 0; } }
+      .sc6 { animation: sc_a6 9s steps(1, end) infinite; }
+      @keyframes sc_a6 { 0%, 92% { opacity: 0; } 93%, 98% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    }
+  </style>
+  <defs>
+    <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="3" x2="4" y2="3" stroke="#000000" stroke-opacity="0.28" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer CRT frame -->
+  <rect x="1" y="1" width="798" height="238" rx="14" fill="#0d0e11" stroke="#2a2f3b" stroke-width="2"/>
+  <rect x="20" y="42" width="760" height="184" rx="6" fill="#12141a" stroke="#242936" stroke-width="1.4"/>
+
+  <!-- Arcade HUD -->
+  <g font-family="Consolas, Menlo, monospace" font-size="15">
+    <text x="24" y="30" fill="#f4f1ea" font-weight="700">SPICYFOOD2 <tspan fill="#e8453c">//</tspan> <tspan fill="#8c92a0">BREAKOUT</tspan></text>
+    <text x="400" y="30" text-anchor="middle" fill="#8c92a0">LVL 01</text>
+    <text class="sc0" x="772" y="30" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#f5a623">SCORE 000</text><text class="sc1" opacity="0" x="772" y="30" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#f5a623">SCORE 010</text><text class="sc2" opacity="0" x="772" y="30" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#f5a623">SCORE 020</text><text class="sc3" opacity="0" x="772" y="30" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#f5a623">SCORE 030</text><text class="sc4" opacity="0" x="772" y="30" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#f5a623">SCORE 040</text><text class="sc5" opacity="0" x="772" y="30" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#f5a623">SCORE 050</text><text class="sc6" opacity="0" x="772" y="30" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#f5a623">SCORE 060</text>
+  </g>
+
+  <!-- Bricks -->
+  <g>
+    <rect x="40" y="56" width="68" height="16" rx="3" fill="#e8453c" fill-opacity="0.92"/><rect x="112" y="56" width="68" height="16" rx="3" fill="#e8453c" fill-opacity="0.92"/><rect x="184" y="56" width="68" height="16" rx="3" fill="#e8453c" fill-opacity="0.92"/><rect x="256" y="56" width="68" height="16" rx="3" fill="#e8453c" fill-opacity="0.92"/><rect x="328" y="56" width="68" height="16" rx="3" fill="#e8453c" fill-opacity="0.92"/><rect class="br_0_5" x="400" y="56" width="68" height="16" rx="3" fill="#e8453c" fill-opacity="0.92"/><rect x="472" y="56" width="68" height="16" rx="3" fill="#e8453c" fill-opacity="0.92"/><rect x="544" y="56" width="68" height="16" rx="3" fill="#e8453c" fill-opacity="0.92"/><rect x="616" y="56" width="68" height="16" rx="3" fill="#e8453c" fill-opacity="0.92"/><rect x="688" y="56" width="68" height="16" rx="3" fill="#e8453c" fill-opacity="0.92"/><rect x="40" y="77" width="68" height="16" rx="3" fill="#f5a623" fill-opacity="0.92"/><rect x="112" y="77" width="68" height="16" rx="3" fill="#f5a623" fill-opacity="0.92"/><rect class="br_1_2" x="184" y="77" width="68" height="16" rx="3" fill="#f5a623" fill-opacity="0.92"/><rect x="256" y="77" width="68" height="16" rx="3" fill="#f5a623" fill-opacity="0.92"/><rect x="328" y="77" width="68" height="16" rx="3" fill="#f5a623" fill-opacity="0.92"/><rect class="br_1_5" x="400" y="77" width="68" height="16" rx="3" fill="#f5a623" fill-opacity="0.92"/><rect x="472" y="77" width="68" height="16" rx="3" fill="#f5a623" fill-opacity="0.92"/><rect x="544" y="77" width="68" height="16" rx="3" fill="#f5a623" fill-opacity="0.92"/><rect x="616" y="77" width="68" height="16" rx="3" fill="#f5a623" fill-opacity="0.92"/><rect x="688" y="77" width="68" height="16" rx="3" fill="#f5a623" fill-opacity="0.92"/><rect x="40" y="98" width="68" height="16" rx="3" fill="#f4f1ea" fill-opacity="0.92"/><rect x="112" y="98" width="68" height="16" rx="3" fill="#f4f1ea" fill-opacity="0.92"/><rect class="br_2_2" x="184" y="98" width="68" height="16" rx="3" fill="#f4f1ea" fill-opacity="0.92"/><rect x="256" y="98" width="68" height="16" rx="3" fill="#f4f1ea" fill-opacity="0.92"/><rect x="328" y="98" width="68" height="16" rx="3" fill="#f4f1ea" fill-opacity="0.92"/><rect class="br_2_5" x="400" y="98" width="68" height="16" rx="3" fill="#f4f1ea" fill-opacity="0.92"/><rect x="472" y="98" width="68" height="16" rx="3" fill="#f4f1ea" fill-opacity="0.92"/><rect class="br_2_7" x="544" y="98" width="68" height="16" rx="3" fill="#f4f1ea" fill-opacity="0.92"/><rect x="616" y="98" width="68" height="16" rx="3" fill="#f4f1ea" fill-opacity="0.92"/><rect x="688" y="98" width="68" height="16" rx="3" fill="#f4f1ea" fill-opacity="0.92"/>
+  </g>
+
+  <!-- Paddle -->
+  <g class="paddle">
+    <rect x="0" y="208" width="84" height="9" rx="4.5" fill="#f4f1ea"/>
+    <rect x="16" y="211" width="52" height="3" rx="1.5" fill="#e8453c"/>
+  </g>
+
+  <!-- Ball -->
+  <g class="ball">
+    <circle cx="0" cy="0" r="5.5" fill="#f5a623"/>
+    <circle cx="-1.5" cy="-1.5" r="1.8" fill="#fff3d1"/>
+  </g>
+
+  <!-- Subtle CRT scanlines over playfield -->
+  <rect x="20" y="42" width="760" height="184" rx="6" fill="url(#crt)"/>
+</svg>
