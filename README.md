@@ -1,6 +1,6 @@
 ![spicyfood2 — Computer Vision, Data Science & Local Tools](assets/hero-viewfinder.svg)
 
-Hey, I'm **spicyfood2**. Based in Germany, messing with computer vision, data science, and local-first tools that don't phone home. Looking for internships or working student roles in ML, CV, or data science.
+Hey, I'm **Bhavye**. Based in Germany, messing with computer vision, data science, and local-first tools that don't phone home. Looking for internships or working student roles in ML, CV, or data science.
 
 ![spicyfood2 CRT Breakout Mini-Arcade](assets/arcade-breakout.svg)
 
