@@ -222,28 +222,32 @@ test('parseNextLink pins api.github.com origin and validateSvg rejects mixed-cas
   assert.ok(jsSvg.includes('JavaScript'));
 });
 
-test('all committed SVGs pass validateSvg and every README image path resolves to a file', () => {
+test('all committed SVGs pass validateSvg, have no orphan files or stale names, and resolve from README', () => {
   function walkSvgs(dir) {
     const found = [];
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const full = join(dir, entry.name);
       if (entry.isDirectory()) found.push(...walkSvgs(full));
-      else if (entry.name.endsWith('.svg')) found.push(full);
+      else if (entry.name.endsWith('.svg')) found.push(full.replaceAll('\\', '/'));
     }
-    return found;
+    return found.sort();
   }
 
   const svgs = walkSvgs('assets');
   assert.ok(svgs.length >= 6, 'Expected profile SVG assets to be present');
   for (const svgPath of svgs) {
-    validateSvg(readFileSync(svgPath, 'utf8'));
+    const content = readFileSync(svgPath, 'utf8');
+    validateSvg(content);
+    assert.ok(!/bhavye/i.test(content), `Stale handle found in ${svgPath}`);
   }
 
   const readme = readFileSync('README.md', 'utf8');
+  assert.ok(!/bhavye/i.test(readme), 'Stale handle found in README.md');
   const imgPaths = [...readme.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)]
     .map((m) => m[1])
-    .filter((p) => !/^https?:\/\//.test(p));
-  assert.ok(imgPaths.length >= 6, 'Expected README to reference profile visuals');
+    .filter((p) => !/^https?:\/\//.test(p))
+    .sort();
+  assert.deepEqual(svgs, imgPaths, 'Committed assets/*.svg must match README image references exactly (no orphan SVGs)');
   for (const rel of imgPaths) {
     assert.ok(existsSync(rel), `Missing README image asset: ${rel}`);
   }

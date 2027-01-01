@@ -66,10 +66,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -- assets/activity.svg assets/languages.svg
+          git add -- assets/languages.svg
           if git diff --cached --quiet; then
             echo "Charts already current"
             exit 0
           fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh profile charts" -- assets/activity.svg assets/languages.svg
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh profile language chart" -- assets/languages.svg
           git push origin HEAD:refs/heads/main

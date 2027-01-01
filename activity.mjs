@@ -391,23 +391,15 @@ export function validateSvg(svg) {
 }
 
 export async function runRefresh({ now = new Date(), token = process.env.GITHUB_TOKEN, fetchImpl = fetch } = {}) {
-  const [days, langData] = await Promise.all([
-    fetchCalendar(now, { token, fetchImpl }),
-    fetchPublicLanguageData({ token, fetchImpl }),
-  ]);
-
-  const months = aggregate(days, now);
-  const activitySvg = graph(months, now);
+  const langData = await fetchPublicLanguageData({ token, fetchImpl });
   const languagesSvg = languageDonut(langData, now);
 
-  await writeFile(new URL('./assets/activity.svg', import.meta.url), activitySvg, 'utf8');
   await writeFile(new URL('./assets/languages.svg', import.meta.url), languagesSvg, 'utf8');
 
-  const totalContributions = months.reduce((acc, m) => acc + m.n, 0);
   console.log(
-    `Rendered 12 UTC months (${totalContributions} contributions) and ${langData.categories.length} language categories across ${langData.repoCount} public repos through ${iso(now)}`
+    `Rendered ${langData.categories.length} language categories across ${langData.repoCount} public repos through ${iso(now)}`
   );
-  return { months, langData };
+  return { langData };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
